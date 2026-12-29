@@ -52,3 +52,4 @@ __pycache__/
 /results/**/ADNI
 /results/**/AIBL
 /results/v3_align/**/best_*
+/results/v4_fusion/pred_*
