@@ -4,7 +4,7 @@ Course project (KG2026B). Three-class diagnosis (NC / MCI / dementia) on NACC, A
 
 The project asks two separate questions: can the baseline be improved reliably, and when does knowledge actually help?
 
-**Short answer.** With complete data, fusion beats the baseline but knowledge adds nothing. When the training data lacks information (the target patients took different cognitive tests), LLM-supplied test correspondences help, confirmed on 2,137 patients never scored before and on two external cohorts.
+**Short answer.** With complete data, fusion beats the baseline but knowledge adds nothing. When the training data lacks information (the target patients took different cognitive tests), LLM-supplied test correspondences help, confirmed on 2,137 patients never scored before and on two external cohorts. How much they help can be forecast from the source population alone.
 
 ![Method](../docs/method.svg)
 
@@ -50,8 +50,16 @@ Macro-F1 / AUC (bold marks our method, not the best value):
 | **LLM correspondence + calibration** | **0.767 / 0.917** | **0.702 / 0.888** | **0.654 / 0.898** | **0.669 / 0.881** |
 
 - The AIBL baseline is weak by construction: only age, sex and APOE are shared with NACC.
-- F1 did not improve on ADNI. Quantile calibration assumes similar case mix, but MCI is 57% of ADNI and 24% of NACC; range rescaling reaches F1 0.726 there.
-- Given enough unlabelled target patients, guessing from correlations matches the LLM on AUC. The advantage of knowledge is in F1, and mostly where few fields are shared.
+- F1 did not improve on ADNI. Quantile calibration assumes similar case mix, but MCI is 57% of ADNI and 24% of NACC. The next section fixes this.
+
+### Case mix, reverse transfer, and forecasting the gain
+
+Developed on NACC only; protocol committed before any external score ([docs/v5_registration.md](../docs/v5_registration.md)).
+
+- **Case-mix-aware calibration** weights source patients to the target's published recruitment numbers. ADNI F1 rose from 0.655 to 0.749 (Holm p = 0.002). AUC and AIBL did not change: 1 of 4 primary tests passed. With the same case-mix information given to the baselines, the method was still better on 8 of 8 tests.
+- **Correction to the table above.** Once case mix is known, guessing from correlations reaches F1 0.657 on AIBL, level with the LLM correspondence (0.644). Much of the earlier AIBL F1 advantage came from robustness to case mix.
+- **Reverse transfer** (train on ADNI or AIBL, diagnose 1,918 NACC patients): 5 of 8. All four AIBL-to-NACC tests passed (AUC 0.587 to 0.827 vs shared fields); ADNI-to-NACC passed only one.
+- **The gain can be forecast.** Expected value = out-of-fold AUC on the source population with the tests minus without them. A line fitted on 28 NACC scenarios and frozen predicted 32 external scenarios with Spearman 0.74 and mean absolute error 0.036 (0.087 when always guessing the mean). Forecasts are coarse when the expected value is small. The scenarios share patients and are not independent.
 
 ### MRI check
 
@@ -64,7 +72,7 @@ Crops share one orientation, but image types are mixed: about 12% of NACC crops 
 | `src/` | All code; [`src/README.md`](../src/README.md) (Chinese) lists every script and command |
 | `data/kb/` | LLM-built knowledge bases, instrument descriptions, test correspondences |
 | `results/` | Aggregate metrics and paired statistics |
-| `docs/` | Method and design diagrams, registrations of stages 5 and 6 |
+| `docs/` | Method and design diagrams, registrations of stages 5 to 7 |
 
 | Stage | Main scripts |
 | --- | --- |
@@ -73,6 +81,7 @@ Crops share one orientation, but image types are mixed: about 12% of NACC crops 
 | S3 Tabular baselines | `baselines.py` |
 | S4 Residual fusion, AIBL diagnosis | `v2_fusion.py`, `aibl_diag.py` |
 | S5 Cross-battery transfer | `align_pairs.py`, `align_xver.py`, `v3_server.sh` |
+| S7 Case mix, reverse transfer, gain forecast | `v5_core.py`, `v5_run.py`, `v5_final.py`, `v5_summary.py` |
 | S6 Confirmation, external cohorts, TabPFN fusion, MRI | `align_xver.py`, `xcohort.py`, `v4_fusion.py`, `v4_mri.py`, `v4_orient.py` |
 
 ## Reproducing

@@ -211,6 +211,7 @@
 <text x="1050.0" y="1137" font-size="16.5" font-weight="bold" text-anchor="middle">分位数校准</text>
 <text x="1050.0" y="1160" font-size="14.5" text-anchor="middle">目标人群的无标签分数</text>
 <text x="1050.0" y="1182" font-size="14.5" text-anchor="middle">映射到来源测验的分布</text>
+<text x="1050.0" y="1204" font-size="14.5" text-anchor="middle">按公开的病人构成加权</text>
 <rect x="1220" y="1112" width="250" height="104" rx="8" fill="#fff" stroke="#c0392b" stroke-width="2.4"/>
 <text x="1345.0" y="1137" font-size="16.5" font-weight="bold" text-anchor="middle">来源人群上的模型</text>
 <text x="1345.0" y="1160" font-size="14.5" text-anchor="middle">直接诊断目标人群</text>

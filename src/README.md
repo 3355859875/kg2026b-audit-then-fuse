@@ -42,6 +42,9 @@
 | `v4_export.py` / `v4_orient.py` | S6：MRI 裁剪打包（只含数组）；逐张检查朝向与图像类型 |
 | `v4_mri.py` / `v4_stack.py` | S6：3D ResNet 交叉拟合；影像特征接到临床表上的增量检查 |
 | `v4_tab.py` / `v4_tabpfn_probe.py` | S6：TabPFN 与树模型的验证集探针 |
+| `v5_core.py` | S7：构成感知校准（加权分位数映射、EM 估计构成、后验校正）与迁移场景 |
+| `v5_export.py` / `v5_run.py` / `v5_final.py` | S7：导出去标识数组；服务器上的开发与剂量反应作业；冻结后的一次性评估 |
+| `v5_dev.py` / `v5_summary.py` / `figures_v5.py` | S7：第一轮本机开发；登记口径的汇总统计；结果图 R9 |
 | `figures_v4.py` | 结果图 R7（知识对齐）、R8（影像类型平均图） |
 | `figures_v3.py` | 报告图 R7 |
 | `svg2pdf.py` | 手写 SVG 方案图 → 纯矢量 PDF（无界面 Chrome） |
@@ -135,4 +138,13 @@ for d in NACC ADNI AIBL; do ~/.local/bin/uv run python v2_fusion.py run $d & don
 ~/.local/bin/uv run --with nibabel python v4_orient.py <影像目录>
 # 服务器：python v4_mri.py aux --folds 0 1 2 3 4 --aux；python v4_stack.py aux
 ~/.local/bin/uv run python figures_v4.py <影像目录>
+```
+
+## 怎么跑（S7）
+
+```bash
+~/.local/bin/uv run python v5_export.py <临时目录>        # 传到服务器 in/
+# 服务器，开发（只用 NACC）：python v5_run.py mix <o2n|n2o> <30|3>；python v5_run.py dose <o2n|n2o> <子集号...>
+# 服务器，冻结后：python v5_final.py run <ADNI|AIBL|rADNI|rAIBL>；python v5_run.py ext <同上> <子集号...>
+~/.local/bin/uv run python v5_summary.py <概率目录>; ~/.local/bin/uv run python figures_v5.py
 ```

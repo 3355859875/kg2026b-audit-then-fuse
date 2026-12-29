@@ -139,11 +139,11 @@
 <text x="48" y="980" font-size="13.5" fill="#555">诊断标签只用于最后评估</text>
 <line x1="747" y1="844" x2="747" y2="853" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
 <g font-size="14.5"><rect x="420" y="856" width="654" height="136" rx="8" fill="#fdf5f3" stroke="#c0392b" stroke-width="2"/>
-<text x="436" y="882" font-size="16.5" font-weight="bold">S5 / S6 跨量表知识对齐：NACC 换代 → 外部队列</text>
-<text x="436" y="908">首轮测试（369 / 289 人）：8 项差值全为正，1 项显著</text>
-<text x="436" y="932">冻结方法，换 2,137 名未评估过的病人确认：5 / 8 显著</text>
-<text x="436" y="956">只用 NACC 训练，直接诊断 ADNI、AIBL：6 / 8 显著</text>
-<text x="436" y="980">知识内容（对猜的和打乱的对应）：5 / 8、4 / 8 显著</text>
+<text x="436" y="882" font-size="16.5" font-weight="bold">S5–S7 跨量表知识对齐：何时有用、能否预测</text>
+<text x="436" y="908">首轮测试 1 / 8；冻结方法换 2,137 名新病人确认 5 / 8</text>
+<text x="436" y="932">NACC → ADNI、AIBL：6 / 8；反方向：5 / 8</text>
+<text x="436" y="956">构成感知校准：1 / 4（ADNI 的 F1），其余没有变化</text>
+<text x="436" y="980">收益预测：32 个外部场景，秩相关 0.74，成立</text>
 <rect x="964" y="908" width="96" height="28" rx="14" fill="#dff0dc" stroke="#5a9a4a"/><text x="1012" y="927" text-anchor="middle" fill="#2f6a22" font-size="14">多数成立</text></g>
 <g font-size="14.5"><rect x="1128" y="856" width="340" height="136" rx="8" fill="#fdf5f3" stroke="#c0392b" stroke-width="2"/>
 <text x="1144" y="882" font-size="16.5" font-weight="bold">知识对齐主判定</text>
