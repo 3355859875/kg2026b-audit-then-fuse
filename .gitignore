@@ -49,3 +49,4 @@ __pycache__/
 /results/**/NACC
 /results/**/ADNI
 /results/**/AIBL
+/results/v3_align/**/best_*

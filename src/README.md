@@ -34,6 +34,10 @@
 | `v2_fusion.py` | S4：冻结主干残差融合与全部配对统计，输出 `../results/v2/` |
 | `figures_report.py` / `figures_v2.py` | 报告用结果图 R1–R4 / R5–R6 |
 | `ref_kqc_fusion.py` / `ref_kqc_aibl.py` | S4 之前对参考项目 KQC-GraphRAG 的探索性核对 |
+| `align_agent.py` / `align_pairs.py` | S5（GPU 服务器）：LLM 找新旧测验的对应；前者单选（已弃用，留作对照），后者逐对判断 + 一对一匹配 |
+| `align_xver.py` | S5：准备 LLM 输入、导出去标识特征、汇总与配对统计 |
+| `v3_server.sh` / `v3_server.py` / `v3_models.py` | S5：服务器后台训练队列 |
+| `figures_v3.py` | 报告图 R7 |
 | `svg2pdf.py` | 手写 SVG 方案图 → 纯矢量 PDF（无界面 Chrome） |
 
 ## 怎么跑（S1）
@@ -97,4 +101,15 @@ cd ../附件 && latexmk -xelatex 实验记录报告.tex
 ~/.local/bin/uv run python baselines.py AIBL --models rf xgb lgbm
 for d in NACC ADNI AIBL; do ~/.local/bin/uv run python v2_fusion.py run $d & done; wait
 ~/.local/bin/uv run python v2_fusion.py summary; ~/.local/bin/uv run python figures_v2.py
+```
+
+## 怎么跑（S5）
+
+```bash
+~/.local/bin/uv run python align_xver.py prep                    # 写 ../data/kb/align_{o2n,n2o}.json，传到服务器
+# 服务器：python align_pairs.py Qwen3.5-9B，取回 out/align1to1_*.json 到 ../data/kb/
+~/.local/bin/uv run python align_xver.py export <临时目录>         # 去标识特征，连同 v3_*.py / v3_server.sh 传到服务器，bash v3_server.sh
+# 取回 out/*_o2n_*、out/*_n2o_* 到 ../results/v3_align/{o2n,n2o}/
+~/.local/bin/uv run python align_xver.py summary val; ~/.local/bin/uv run python align_xver.py summary test
+~/.local/bin/uv run python figures_v3.py
 ```
