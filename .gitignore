@@ -21,6 +21,7 @@
 !/data/kb/kb_*.json
 !/data/kb/fields_*.json
 !/data/kb/align*.json
+!/data/kb/graph_*.json
 
 # results：只放汇总表
 /results/*
@@ -55,3 +56,4 @@ __pycache__/
 /results/v4_fusion/pred_*
 !/results/v5/
 /results/v5/pred_*
+!/results/v6/
