@@ -1,0 +1,26 @@
+{
+ "n": {
+  "src_train": 919,
+  "src_val": 201,
+  "confirm": 1218
+ },
+ "shared": 66,
+ "llm": {
+  "mint": "boston",
+  "craft_imm": "lm_imm",
+  "craft_del": "lm_del",
+  "numberF": "digitF",
+  "numberFL": "digitFL",
+  "numberB": "digitB",
+  "numberBL": "digitBL"
+ },
+ "datacorr": {
+  "mint": "boston",
+  "craft_imm": "lm_imm",
+  "craft_del": "lm_imm",
+  "numberF": "digitF",
+  "numberFL": "digitF",
+  "numberB": "digitB",
+  "numberBL": "digitF"
+ }
+}
