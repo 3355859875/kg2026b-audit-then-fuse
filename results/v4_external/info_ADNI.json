@@ -1,0 +1,34 @@
+{
+ "n": {
+  "src_train": 1218,
+  "src_val": 331,
+  "ext": 837
+ },
+ "datacorr": {
+  "boston": "mint",
+  "lm_imm": "craft_del",
+  "lm_del": "craft_del",
+  "digitF": "numberF",
+  "digitFL": "numberF",
+  "digitB": "numberB",
+  "digitBL": "numberB"
+ },
+ "know": {
+  "boston": "mint",
+  "lm_imm": "craft_imm",
+  "lm_del": "craft_del",
+  "digitF": "numberF",
+  "digitFL": "numberFL",
+  "digitB": "numberB",
+  "digitBL": "numberBL"
+ },
+ "目标缺失率": {
+  "boston": 0.005,
+  "lm_imm": 0.0,
+  "lm_del": 0.0,
+  "digitF": 0.151,
+  "digitFL": 0.151,
+  "digitB": 0.152,
+  "digitBL": 0.152
+ }
+}

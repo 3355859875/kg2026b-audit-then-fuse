@@ -26,6 +26,8 @@
 /results/*
 !/results/v2/
 !/results/v3_align/
+!/results/v4_external/
+!/results/v4_fusion/
 !/results/s1_main_A/
 !/results/s2a_main/
 !/results/s2a_low/

@@ -1,0 +1,19 @@
+{
+ "n": {
+  "src_train": 1218,
+  "src_val": 331,
+  "ext": 516
+ },
+ "datacorr": {
+  "lm_imm": "craft_del",
+  "lm_del": "craft_del"
+ },
+ "know": {
+  "lm_imm": "craft_imm",
+  "lm_del": "craft_del"
+ },
+ "目标缺失率": {
+  "lm_imm": 0.008,
+  "lm_del": 0.012
+ }
+}
