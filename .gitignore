@@ -1,0 +1,51 @@
+# 白名单：只公开代码、知识库、汇总结果和方案图。
+# 任何逐记录（患者级）文件、报告、任务书、提交包都不进仓库。
+/*
+!/.gitignore
+!/.github/
+!/LICENSE
+!/src/
+!/data/
+!/results/
+!/docs/
+
+/src/.venv/
+/src/package_README.md
+/src/pack_submit.py
+/src/ref_kqc_*.py
+
+# data：只放知识库 JSON 和先验的元信息，不放任何数组
+/data/*
+!/data/kb/
+/data/kb/*
+!/data/kb/kb_*.json
+!/data/kb/fields_*.json
+!/data/kb/align*.json
+
+# results：只放汇总表
+/results/*
+!/results/v2/
+!/results/v3_align/
+!/results/s1_main_A/
+!/results/s2a_main/
+!/results/s2a_low/
+!/results/s2b_main/
+!/results/s2b_low/
+!/results/s3_base/
+!/results/s3_base_low/
+/results/**/*_seed_*
+/results/**/config.json
+/results/**/selection.json
+/results/**/逐种子指标*
+
+*.npz
+*.npy
+*.pt
+*.log
+__pycache__/
+.DS_Store
+
+# 本机符号链接
+/results/**/NACC
+/results/**/ADNI
+/results/**/AIBL
