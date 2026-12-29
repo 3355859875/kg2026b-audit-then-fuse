@@ -53,3 +53,5 @@ __pycache__/
 /results/**/AIBL
 /results/v3_align/**/best_*
 /results/v4_fusion/pred_*
+!/results/v5/
+/results/v5/pred_*
