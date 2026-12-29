@@ -16,7 +16,7 @@ def job(a):
     g = grid[int(np.argmax(sc))]; P = {}
     for i, s in enumerate(SEEDS):
         m = make(name, g, s).fit(X, y)
-        for k in ("val", "test"):
+        for k in [q[2:] for q in z.files if q.startswith("y_") and not q.startswith("y_src")]:
             pre = f"arm__{fs}__{k}__"
             for key in z.files:
                 if key.startswith(pre):

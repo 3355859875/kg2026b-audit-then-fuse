@@ -83,14 +83,21 @@ def fill(Bt, votes, reg, src):
     return out
 
 
-def build(direction, llm="Qwen3.5-9B"):
+def build(direction, llm="Qwen3.5-9B", confirm=False):
+    """confirm=True：V4-A 独立确认，评估目标代训练划分的病人，校准改用目标代验证 + 测试病人的无标签分数。"""
     R, clin, names = load(); B = battery_raw(R)
     src, tgt, gs, gt = (V2, V3, "old", "new") if direction == "o2n" else (V3, V2, "new", "old")
     tr = R["train"]; S, T = tr["gen"] == gs, tr["gen"] == gt
     miss = tr["X"][clin].isna()
     shared = [c for c in names if c not in V2 + V3 and (c.startswith("mri_") or (miss.loc[S, c].mean() < .5 and miss.loc[T, c].mean() < .5))]
     mu = tr["X"].loc[S, shared].mean()
+    if confirm:
+        R["pool"] = {k: (pd.concat([R["val"][k], R["test"][k]], ignore_index=True) if k == "X" else np.concatenate([R["val"][k], R["test"][k]])) for k in R["val"]}
+        B["pool"] = pd.concat([B["val"], B["test"]], ignore_index=True)
+    EV = ("confirm",) if confirm else ("val", "test")
     parts = {"src_train": ("train", gs), "src_val": ("val", gs), "tgt_un": ("train", gt), "val": ("val", gt), "test": ("test", gt)}
+    if confirm:
+        parts = {"src_train": ("train", gs), "src_val": ("val", gs), "tgt_un": ("pool", gt), "confirm": ("train", gt)}
     sh, bat_s, bat_t, y, pat = {}, {}, {}, {}, {}
     for k, (s, g) in parts.items():
         m = R[s]["gen"] == g; X = R[s]["X"].loc[m, shared]
@@ -101,20 +108,21 @@ def build(direction, llm="Qwen3.5-9B"):
     bm = bat_s["src_train"].mean()
     pack = lambda k, b, flag: np.hstack([sh[k], b.fillna(bm).to_numpy(), flag])
     F = {"full": {k: pack(k, bat_s[k], bat_s[k].isna().to_numpy(float)) for k in ("src_train", "src_val")},
-         "drop": {k: sh[k] for k in ("src_train", "src_val", "val", "test")}}
+         "drop": {k: sh[k] for k in ("src_train", "src_val", *EV)}}
     # 回归填补：来源代病人上用共有字段预测每个旧测验
     sc = (sh["src_train"].mean(0), sh["src_train"].std(0) + 1e-6); zs = lambda k: (sh[k] - sc[0]) / sc[1]
     regs = {f: Ridge(alpha=100.).fit(zs("src_train")[bat_s["src_train"][f].notna()], bat_s["src_train"][f].dropna()) for f in src}
-    reg = {k: pd.DataFrame({f: regs[f].predict(zs(k)) for f in src}) for k in ("val", "test")}
+    reg = {k: pd.DataFrame({f: regs[f].predict(zs(k)) for f in src}) for k in EV}
     A = json.load(open(DATA / f"kb/align1to1_{llm}.json"))[direction]
     # 无知识、靠无标签目标病人猜对应：与共有数值字段的相关谱最接近的旧测验
     num = [c for c in shared if c in clin]
-    prof = lambda k, b, m: pd.DataFrame({f: [pd.Series(b[f].to_numpy()).corr(pd.Series(R["train"]["X"].loc[m, c].to_numpy()), method="spearman") for c in num] for f in b}).fillna(0)
-    ps, pt = prof("src_train", bat_s["src_train"], S), prof("tgt_un", bat_t["tgt_un"], T)
+    prof = lambda k, b, m, u="train": pd.DataFrame({f: [pd.Series(b[f].to_numpy()).corr(pd.Series(R[u]["X"].loc[m, c].to_numpy()), method="spearman") for c in num] for f in b}).fillna(0)
+    un = "pool" if confirm else "train"
+    ps, pt = prof("src_train", bat_s["src_train"], S), prof("tgt_un", bat_t["tgt_un"], R[un]["gen"] == gt, un)
     guess = {f: min(src, key=lambda g: float(((pt[f] - ps[g]) ** 2).sum())) for f in tgt}
     arms = {"miss": {}, "mean": {}, "reg": {}, "know": {}, "know_q": {}, "datacorr": {}, "crosswalk": {}}
     zero = lambda k: np.zeros((len(sh[k]), len(src)))
-    for k in ("val", "test"):
+    for k in EV:
         n = len(sh[k]); blank = pd.DataFrame(np.nan, index=range(n), columns=src)
         arms["miss"][k] = pack(k, blank, np.ones((n, len(src))))
         arms["mean"][k] = pack(k, blank, zero(k))
@@ -148,21 +156,21 @@ def build(direction, llm="Qwen3.5-9B"):
             l = kb[f]["llm"]; hit = (b[f] > l["cutoff"]) if l["direction"].startswith("higher") else (b[f] < l["cutoff"])
             E[:, ents.index(kb[f]["seed_entity"])] = np.maximum(E[:, ents.index(kb[f]["seed_entity"])], hit.to_numpy(float))
         return np.hstack([sh[k], E])
-    F["ent"] = {**{k: ent(k, bat_s[k]) for k in ("src_train", "src_val")}, **{k: ent(k, bat_t[k]) for k in ("val", "test")}}
+    F["ent"] = {**{k: ent(k, bat_s[k]) for k in ("src_train", "src_val")}, **{k: ent(k, bat_t[k]) for k in EV}}
     info = {"n": {k: len(v) for k, v in y.items()}, "shared": len(num), "llm": {f: a["match"] for f, a in A.items()}, "datacorr": guess}
     return F, arms, shuffled, y, pat, info
 
 
-def export(out, llm="Qwen3.5-9B"):
+def export(out, confirm="", llm="Qwen3.5-9B"):
     """导出去标识特征给服务器：只有特征数组和标签，不含病人号、记录号、列名。"""
     for direction in ("o2n", "n2o"):
-        F, arms, shuffled, y, pat, info = build(direction, llm)
+        F, arms, shuffled, y, pat, info = build(direction, llm, bool(confirm))
         d = OUT / direction; d.mkdir(parents=True, exist_ok=True)
-        json.dump(info, open(d / f"info_{llm}.json", "w"), indent=1, ensure_ascii=False)
+        json.dump(info, open(d / f"info_{llm}{confirm and '_confirm'}.json", "w"), indent=1, ensure_ascii=False)
         Z = {f"y_{k}": v for k, v in y.items()}
         for fs in F:
             Z.update({f"{fs}__{k}": F[fs][k] for k in ("src_train", "src_val")})
-            for k in ("val", "test"):
+            for k in (("confirm",) if confirm else ("val", "test")):
                 if fs == "full":
                     Z.update({f"arm__full__{k}__{a}": v[k] for a, v in arms.items()})
                     Z.update({f"arm__full__{k}__shuffle_{s}": shuffled(k, s) for s in SEEDS})
@@ -187,10 +195,10 @@ def summary(split, llm="Qwen3.5-9B"):
     rows, tasks = [], []
     for d in ("o2n", "n2o"):
         P = {}
-        R, _, _ = load(); m = R[split]["gen"] == ("new" if d == "o2n" else "old"); y, pat = R[split]["y"][m], R[split]["patient"][m]
+        R, _, _ = load(); R["confirm"] = R["train"]; m = R[split]["gen"] == ("new" if d == "o2n" else "old"); y, pat = R[split]["y"][m], R[split]["patient"][m]
         for fs in ("full", "drop", "ent"):
             for name in TREES:   # 服务器输出，三种树模型取概率均值
-                z = np.load(OUT / d / f"pred_{d}_{fs}_{name}.npz")
+                z = np.load(OUT / d / f"pred_{'confirm_' if split == 'confirm' else ''}{d}_{fs}_{name}.npz")
                 for a in z.files:
                     if a.endswith("__" + split):
                         P[a.split("__")[0]] = P.get(a.split("__")[0], 0) + z[a] / 3
@@ -209,8 +217,8 @@ def summary(split, llm="Qwen3.5-9B"):
         p = g.p_value.sort_values(); B.loc[p.index, "holm_p"] = np.minimum(1, np.maximum.accumulate(p.to_numpy() * np.arange(len(p), 0, -1)))
     tag = f"{split}" + ("" if llm == "Qwen3.5-9B" else f"_{llm}")
     A.to_csv(OUT / f"指标_{tag}.csv", index=False); B.to_csv(OUT / f"配对_{tag}.csv", index=False)
-    if split == "test":   # 与验证集方向核对
-        v = pd.read_csv(OUT / f"配对_val.csv").set_index(["family", "direction", "b", "metric"]).difference
+    if split != "val":   # 与上一阶段（验证 → 测试 → 独立确认）的方向核对
+        v = pd.read_csv(OUT / f"配对_{'val' if split == 'test' else 'test'}.csv").set_index(["family", "direction", "b", "metric"]).difference
         B["val_diff"] = [v[k] for k in zip(B.family, B.direction, B.b, B.metric)]
         B["成立"] = (B.holm_p < .05) & (B.difference > 0) & (B.val_diff > 0)
         B.to_csv(OUT / f"配对_{tag}.csv", index=False)
