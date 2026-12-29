@@ -1,0 +1,971 @@
+[
+ {
+  "field": "npiq_DEL",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: delusions in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Delusions",
+  "seed_neighbors": [
+   "Behavioral abnormality",
+   "Paranoia"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_HALL",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: hallucinations in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Hallucinations",
+  "seed_neighbors": [
+   "Auditory hallucinations",
+   "Behavioral abnormality",
+   "Hypnagogic hallucinations",
+   "Hypnopompic hallucinations",
+   "Tactile hallucination",
+   "Visual hallucinations",
+   "Vivid hallucinations"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_AGIT",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: agitation / aggression in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Agitation",
+  "seed_neighbors": [
+   "Restlessness"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_DEPD",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: depression / dysphoria in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Depressivity",
+  "seed_neighbors": [
+   "Impairment in personality functioning"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_ANX",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: anxiety in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Anxiety",
+  "seed_neighbors": [
+   "Abnormal fear/anxiety-related behavior",
+   "Episodic paroxysmal anxiety"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_ELAT",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: elation / euphoria in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Euphoria",
+  "seed_neighbors": [
+   "Abnormal emotion/affect behavior"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_APA",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: apathy / indifference in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Apathy",
+  "seed_neighbors": [
+   "Diminished motivation"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_DISN",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: disinhibition in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Disinhibition",
+  "seed_neighbors": [
+   "Impairment in personality functioning",
+   "Impulsivity",
+   "Risk taking"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_IRR",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: irritability / lability in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Irritability",
+  "seed_neighbors": [
+   "Abnormal emotion/affect behavior"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_MOT",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: aberrant motor behavior in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Restlessness",
+  "seed_neighbors": [
+   "Agitation",
+   "Akathisia",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_NITE",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: nighttime behaviors / sleep disturbance in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Sleep disturbance",
+  "seed_neighbors": [
+   "Abnormal rapid eye movement sleep",
+   "Behavioral abnormality",
+   "Excessive daytime somnolence",
+   "Narcolepsy",
+   "Parasomnia",
+   "Restless legs",
+   "Shortened sleep cycle",
+   "Sleep paralysis",
+   "Sleep-wake cycle disturbance",
+   "Snoring"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "npiq_APP",
+  "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: appetite / eating changes in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe.",
+  "seed_entity": "Poor appetite",
+  "seed_neighbors": [
+   "Abdominal symptom"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "lm_imm",
+  "description": "Logical Memory IA immediate recall (Wechsler Memory Scale-Revised, story units recalled), raw score 0-25.",
+  "seed_entity": "Memory impairment",
+  "seed_neighbors": [
+   "Cognitive impairment",
+   "Long term memory impairment",
+   "Progressive forgetfulness",
+   "Short term memory impairment"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 8.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "lm_del",
+  "description": "Logical Memory IIA delayed recall (Wechsler Memory Scale-Revised, story units recalled after ~20-30 min), raw score 0-25.",
+  "seed_entity": "Memory impairment",
+  "seed_neighbors": [
+   "Cognitive impairment",
+   "Long term memory impairment",
+   "Progressive forgetfulness",
+   "Short term memory impairment"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 8.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "craft_imm",
+  "description": "Craft Story 21 immediate recall (verbatim units), raw score 0-44 (observed 0-25 here).",
+  "seed_entity": "Memory impairment",
+  "seed_neighbors": [
+   "Cognitive impairment",
+   "Long term memory impairment",
+   "Progressive forgetfulness",
+   "Short term memory impairment"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 8.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "craft_del",
+  "description": "Craft Story 21 delayed recall (verbatim units), raw score 0-44 (observed 0-25 here).",
+  "seed_entity": "Memory impairment",
+  "seed_neighbors": [
+   "Cognitive impairment",
+   "Long term memory impairment",
+   "Progressive forgetfulness",
+   "Short term memory impairment"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 8.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "boston",
+  "description": "Boston Naming Test, 30 odd-numbered items, total correct (0-30).",
+  "seed_entity": "Aphasia",
+  "seed_neighbors": [
+   "Motor aphasia",
+   "Neurological speech impairment"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 14.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "mint",
+  "description": "Multilingual Naming Test (MINT), total correct (0-32).",
+  "seed_entity": "Aphasia",
+  "seed_neighbors": [
+   "Motor aphasia",
+   "Neurological speech impairment"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 14.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "animal",
+  "description": "Category fluency: number of animals named in 60 seconds.",
+  "seed_entity": "Aphasia",
+  "seed_neighbors": [
+   "Motor aphasia",
+   "Neurological speech impairment"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 14.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "Fwords",
+  "description": "Phonemic (letter) fluency: number of words beginning with F in 60 seconds.",
+  "seed_entity": "Aphasia",
+  "seed_neighbors": [
+   "Motor aphasia",
+   "Neurological speech impairment"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 14.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "trailA",
+  "description": "Trail Making Test Part A, completion time in seconds (max 150).",
+  "seed_entity": "Impaired executive functioning",
+  "seed_neighbors": [
+   "Behavioral abnormality",
+   "Impaired ability to organize",
+   "Impaired ability to plan",
+   "Impaired ability to shift attention",
+   "Impaired self monitoring",
+   "Impaired task monitoring"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 78.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "trailB",
+  "description": "Trail Making Test Part B, completion time in seconds (max 300).",
+  "seed_entity": "Impaired executive functioning",
+  "seed_neighbors": [
+   "Behavioral abnormality",
+   "Impaired ability to organize",
+   "Impaired ability to plan",
+   "Impaired ability to shift attention",
+   "Impaired self monitoring",
+   "Impaired task monitoring"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 273.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "digitB",
+  "description": "WMS-R Digit Span Backward, number of trials correct (0-12).",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 4.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "digitBL",
+  "description": "WMS-R Digit Span Backward, longest span length (0-7).",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 4.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "digitF",
+  "description": "WMS-R Digit Span Forward, number of trials correct (0-12).",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 4.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "digitFL",
+  "description": "WMS-R Digit Span Forward, longest span length (0-8).",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 4.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "numberB",
+  "description": "Number Span Backward (UDS v3), number of trials correct (0-14).",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 4.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "numberBL",
+  "description": "Number Span Backward (UDS v3), longest span length (0-8).",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 4.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "numberF",
+  "description": "Number Span Forward (UDS v3), number of trials correct (0-14).",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 4.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "numberFL",
+  "description": "Number Span Forward (UDS v3), longest span length (0-9).",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "lower_worse",
+   "cutoff": 4.5,
+   "kind": "norm_z1.5 (fallback cutoff shown)"
+  }
+ },
+ {
+  "field": "faq_BILLS",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: writing checks, paying bills, balancing a checkbook. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Impaired executive functioning",
+  "seed_neighbors": [
+   "Behavioral abnormality",
+   "Impaired ability to organize",
+   "Impaired ability to plan",
+   "Impaired ability to shift attention",
+   "Impaired self monitoring",
+   "Impaired task monitoring"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "faq_TAXES",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: assembling tax records, business affairs or papers. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Impaired executive functioning",
+  "seed_neighbors": [
+   "Behavioral abnormality",
+   "Impaired ability to organize",
+   "Impaired ability to plan",
+   "Impaired ability to shift attention",
+   "Impaired self monitoring",
+   "Impaired task monitoring"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "faq_SHOPPING",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: shopping alone for clothes, household necessities or groceries. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Memory impairment",
+  "seed_neighbors": [
+   "Cognitive impairment",
+   "Long term memory impairment",
+   "Progressive forgetfulness",
+   "Short term memory impairment"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "faq_REMDATES",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: remembering appointments, family occasions, holidays, medications. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Memory impairment",
+  "seed_neighbors": [
+   "Cognitive impairment",
+   "Long term memory impairment",
+   "Progressive forgetfulness",
+   "Short term memory impairment"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "faq_GAMES",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: playing a game of skill such as bridge or chess, working on a hobby. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Impaired executive functioning",
+  "seed_neighbors": [
+   "Behavioral abnormality",
+   "Impaired ability to organize",
+   "Impaired ability to plan",
+   "Impaired ability to shift attention",
+   "Impaired self monitoring",
+   "Impaired task monitoring"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "faq_STOVE",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: heating water, making a cup of coffee, turning off the stove. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Memory impairment",
+  "seed_neighbors": [
+   "Cognitive impairment",
+   "Long term memory impairment",
+   "Progressive forgetfulness",
+   "Short term memory impairment"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "faq_MEALPREP",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: preparing a balanced meal. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Impaired executive functioning",
+  "seed_neighbors": [
+   "Behavioral abnormality",
+   "Impaired ability to organize",
+   "Impaired ability to plan",
+   "Impaired ability to shift attention",
+   "Impaired self monitoring",
+   "Impaired task monitoring"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "faq_EVENTS",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: keeping track of current events. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "faq_PAYATTN",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: paying attention to and understanding a TV program, book or magazine. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Short attention span",
+  "seed_neighbors": [
+   "Attention deficit hyperactivity disorder",
+   "Behavioral abnormality"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "faq_TRAVEL",
+  "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: traveling out of the neighborhood, driving, or arranging public transportation. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent.",
+  "seed_entity": "Impaired executive functioning",
+  "seed_neighbors": [
+   "Behavioral abnormality",
+   "Impaired ability to organize",
+   "Impaired ability to plan",
+   "Impaired ability to shift attention",
+   "Impaired self monitoring",
+   "Impaired task monitoring"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "gds",
+  "description": "Geriatric Depression Scale, 15-item short form, total score (0-15).",
+  "seed_entity": "Depressivity",
+  "seed_neighbors": [
+   "Impairment in personality functioning"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 4.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_CVHATT",
+  "description": "Medical history (UDS health history form): heart attack / cardiac arrest. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "myocardial infarction",
+  "seed_neighbors": [
+   "hemoglobinopathy",
+   "myocardial infarction (disease)"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_CVAFIB",
+  "description": "Medical history (UDS health history form): atrial fibrillation. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "atrial fibrillation (disease)",
+  "seed_neighbors": [
+   "cardiac rhythm disease",
+   "familial atrial fibrillation"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_CVCHF",
+  "description": "Medical history (UDS health history form): congestive heart failure. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "heart failure",
+  "seed_neighbors": [
+   "cardio-renal syndrome",
+   "congestive heart failure",
+   "heart disease",
+   "high output heart failure",
+   "symptomatic heart failure"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_CBSTROKE",
+  "description": "Medical history (UDS health history form): stroke. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "cerebral infarction",
+  "seed_neighbors": [
+   "anterior cerebral artery infarction",
+   "brain infarction",
+   "middle cerebral artery infarction",
+   "multi-infarct dementia",
+   "posterior cerebral artery infarction"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_CBTIA",
+  "description": "Medical history (UDS health history form): transient ischemic attack. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "transient ischemic attack (disease)",
+  "seed_neighbors": [
+   "brain ischemia",
+   "stroke disorder",
+   "vertebral artery insufficiency"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_SEIZURES",
+  "description": "Medical history (UDS health history form): seizures. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "Seizure",
+  "seed_neighbors": [
+   "Abnormal nervous system physiology",
+   "Bilateral tonic-clonic seizure",
+   "Dialeptic seizure",
+   "Focal-onset seizure",
+   "Generalized-onset seizure",
+   "Infection-related seizure",
+   "Maternal seizure",
+   "Motor seizure",
+   "Neonatal seizure",
+   "Nocturnal seizures",
+   "Non-motor seizure",
+   "Reflex seizure",
+   "Status epilepticus",
+   "Symptomatic seizures"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_HYPERTEN",
+  "description": "Medical history (UDS health history form): hypertension. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "hypertension",
+  "seed_neighbors": [
+   "Braddock syndrome",
+   "Liddle syndrome",
+   "Mendelian disease",
+   "Williams syndrome",
+   "apparent mineralocorticoid excess",
+   "autosomal dominant progressive nephropathy with hypertension",
+   "autosomal recessive inherited pseudoxanthoma elasticum",
+   "benign hypertension",
+   "brachydactyly-arterial hypertension syndrome",
+   "essential hypertension, genetic",
+   "familial gestational hyperthyroidism",
+   "familial hyperthyroidism due to mutations in TSH receptor",
+   "glucocorticoid-remediable aldosteronism",
+   "hepatic vascular disease",
+   "heritable pulmonary arterial hypertension",
+   "hypertensive disorder",
+   "hyperuricemia-pulmonary hypertension-renal failure-alkalosis syndrome",
+   "kidney disease",
+   "malignant hypertension",
+   "neurofibromatosis",
+   "preeclampsia",
+   "pseudohyperaldosteronism type 2",
+   "pseudohypoaldosteronism",
+   "pulmonary venoocclusive disease",
+   "renal hypertension"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_HYPERCHO",
+  "description": "Medical history (UDS health history form): hypercholesterolemia. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "Hypercholesterolemia",
+  "seed_neighbors": [
+   "Abnormal circulating cholesterol concentration"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_DIABETES",
+  "description": "Medical history (UDS health history form): diabetes. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "type 2 diabetes mellitus",
+  "seed_neighbors": [
+   "diabetes mellitus (disease)",
+   "diabetes mellitus, noninsulin-dependent",
+   "diabetic ketoacidosis",
+   "lipoatrophic diabetes"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_THYROID",
+  "description": "Medical history (UDS health history form): thyroid disease. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "hypothyroidism",
+  "seed_neighbors": [
+   "Allan-Herndon-Dudley syndrome",
+   "IgG4-related thyroid disease",
+   "autoimmune polyendocrine",
+   "congenital hypothyroidism",
+   "iodine hypothyroidism",
+   "myxedema",
+   "peripheral resistance to thyroid hormones",
+   "postsurgical hypothyroidism",
+   "short stature-delayed bone age due to thyroid hormone metabolism deficiency",
+   "thyroid gland disease"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_B12DEF",
+  "description": "Medical history (UDS health history form): vitamin B12 deficiency. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "vitamin B12 deficiency",
+  "seed_neighbors": [
+   "inborn vitamin B12 deficiency (disease)",
+   "metabolic disease",
+   "vitamin B deficiency"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_PSYCDIS",
+  "description": "Medical history (UDS health history form): other psychiatric disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "mental disorder",
+  "seed_neighbors": [
+   "Kluver-Bucy syndrome",
+   "REM sleep behavior disorder",
+   "anxiety disorder",
+   "brain disease",
+   "developmental disorder of mental health",
+   "drug/alcohol-induced mental disorder",
+   "insomnia (disease)",
+   "occupation-related stress disorder",
+   "psychiatric disorder",
+   "psychosexual disorder",
+   "psychotic disorder",
+   "substance withdrawal syndrome"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_OCD",
+  "description": "Medical history (UDS health history form): obsessive-compulsive disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "obsessive-compulsive disorder",
+  "seed_neighbors": [
+   "anxiety disorder",
+   "genetic nervous system disorder",
+   "personality disorder"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_ANXIETY",
+  "description": "Medical history (UDS health history form): anxiety disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "Anxiety",
+  "seed_neighbors": [
+   "Abnormal fear/anxiety-related behavior",
+   "Episodic paroxysmal anxiety"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_SCHIZ",
+  "description": "Medical history (UDS health history form): schizophrenia. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "schizophrenia",
+  "seed_neighbors": [
+   "chromosome 2P16.3 deletion syndrome",
+   "early-onset schizophrenia",
+   "genetic nervous system disorder",
+   "myopia",
+   "paranoid schizophrenia",
+   "psychotic disorder",
+   "treatment-refractory schizophrenia"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_BIPOLAR",
+  "description": "Medical history (UDS health history form): bipolar disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "bipolar disorder",
+  "seed_neighbors": [
+   "anxiety disorder",
+   "major affective disorder",
+   "manic bipolar affective disorder"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_PTSD",
+  "description": "Medical history (UDS health history form): post-traumatic stress disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "post-traumatic stress disorder",
+  "seed_neighbors": [
+   "neurotic disorder"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_ALCOHOL",
+  "description": "Medical history (UDS health history form): alcohol abuse. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive.",
+  "seed_entity": "Alcoholism",
+  "seed_neighbors": [
+   "Addictive behavior"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_DEP2YRS",
+  "description": "Medical history: active depression in the last 2 years. Coding: 0 = no, 1 = yes.",
+  "seed_entity": "Depressivity",
+  "seed_neighbors": [
+   "Impairment in personality functioning"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ },
+ {
+  "field": "his_DEPOTHR",
+  "description": "Medical history: depression episodes more than 2 years ago. Coding: 0 = no, 1 = yes.",
+  "seed_entity": "Depressivity",
+  "seed_neighbors": [
+   "Impairment in personality functioning"
+  ],
+  "seed_rule": {
+   "direction": "higher_worse",
+   "cutoff": 0.5,
+   "kind": "fixed"
+  }
+ }
+]
