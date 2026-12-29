@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1060" viewBox="0 0 1500 1060" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1500" height="1060" fill="#ffffff"/>
+
+  <!-- ===== 区域一：图智能体构建紧凑知识库 ===== -->
+  <rect x="12" y="12" width="1476" height="350" rx="10" fill="#f3f7fc" stroke="#9db7d8" stroke-width="1.5"/>
+  <text x="30" y="44" font-size="21" font-weight="bold" fill="#1f3f6e">① 图智能体（GraphRAG + LLM）构建紧凑知识库</text>
+  <text x="1470" y="44" font-size="15" fill="#5a6b80" text-anchor="end">离线运行一次；不看测试集</text>
+
+  <!-- 盒子 1：字段说明 -->
+  <rect x="30" y="70" width="210" height="200" rx="8" fill="#fff" stroke="#6b8fbf" stroke-width="1.5"/>
+  <text x="135" y="98" font-size="17" font-weight="bold" text-anchor="middle">字段说明</text>
+  <text x="44" y="128" font-size="14.5">· 量表定义与取值编码</text>
+  <text x="44" y="152" font-size="14.5">· 不含阈值（留给 LLM）</text>
+  <text x="44" y="176" font-size="14.5">· NACC 61 个 / ADNI 38 个</text>
+  <text x="58" y="198" font-size="14.5">映射字段</text>
+  <text x="44" y="226" font-size="13.5" fill="#555">例：Category fluency,</text>
+  <text x="44" y="246" font-size="13.5" fill="#555">animals named in 60 s</text>
+
+  <!-- 盒子 2：GraphRAG 检索 -->
+  <rect x="275" y="70" width="225" height="200" rx="8" fill="#fff" stroke="#6b8fbf" stroke-width="1.5"/>
+  <text x="387" y="98" font-size="17" font-weight="bold" text-anchor="middle">GraphRAG 检索候选实体</text>
+  <text x="289" y="128" font-size="14.5">· 种子锚点 + PrimeKG</text>
+  <text x="303" y="150" font-size="14.5">一跳层级邻居（HPO）</text>
+  <text x="289" y="176" font-size="14.5">· Qwen3-Embedding 在</text>
+  <text x="303" y="198" font-size="14.5">32,377 个表型 / 疾病名</text>
+  <text x="303" y="220" font-size="14.5">上检索前 12 个</text>
+  <text x="289" y="248" font-size="13.5" fill="#555">→ 每字段约 15–25 个候选</text>
+
+  <!-- 盒子 3：LLM 生成 -->
+  <rect x="535" y="70" width="225" height="200" rx="8" fill="#fff" stroke="#6b8fbf" stroke-width="1.5"/>
+  <text x="647" y="98" font-size="17" font-weight="bold" text-anchor="middle">LLM 生成知识三元组</text>
+  <text x="549" y="128" font-size="14.5">Qwen3.5-9B（关闭思考）输出</text>
+  <text x="549" y="152" font-size="14.5">· 方向 s ∈ {越高越差, 越低越差}</text>
+  <text x="549" y="176" font-size="14.5">· 原始量表上的切点 c</text>
+  <text x="549" y="200" font-size="14.5">· 最具体的锚定实体 k</text>
+  <text x="549" y="224" font-size="14.5">· 置信度、实体定义</text>
+  <text x="549" y="250" font-size="13.5" fill="#555">5 次采样：方向 / 锚点取多数</text>
+
+  <!-- 盒子 4：数据核验 -->
+  <rect x="795" y="70" width="215" height="200" rx="8" fill="#fff" stroke="#c07a2c" stroke-width="1.8"/>
+  <text x="902" y="98" font-size="17" font-weight="bold" text-anchor="middle">数据核验轮</text>
+  <text x="809" y="128" font-size="14.5">把训练集证据喂回 LLM：</text>
+  <text x="809" y="152" font-size="14.5">· 字段与诊断等级的 ρ</text>
+  <text x="809" y="176" font-size="14.5">· NC / MCI / 痴呆组</text>
+  <text x="823" y="198" font-size="14.5">被判异常的比例</text>
+  <text x="809" y="226" font-size="14.5">LLM 修订锚点与切点</text>
+  <text x="809" y="250" font-size="13.5" fill="#8a4b10">修好锚点，改不了方向</text>
+
+  <!-- 盒子 5：方向约束 -->
+  <rect x="1045" y="70" width="195" height="200" rx="8" fill="#fff" stroke="#c07a2c" stroke-width="1.8"/>
+  <text x="1142" y="98" font-size="17" font-weight="bold" text-anchor="middle">方向约束</text>
+  <text x="1059" y="128" font-size="14.5">s 与 sign(ρ) 相反</text>
+  <text x="1059" y="152" font-size="14.5">且 |ρ| ≥ 0.1 时翻转 s，</text>
+  <text x="1059" y="176" font-size="14.5">保留切点 c</text>
+  <text x="1059" y="206" font-size="14.5">方向一致率</text>
+  <text x="1059" y="230" font-size="14.5">91/99 → 99/99</text>
+
+  <!-- 盒子 6：去冗余 -->
+  <rect x="1275" y="70" width="200" height="200" rx="8" fill="#fff" stroke="#6b8fbf" stroke-width="1.5"/>
+  <text x="1375" y="98" font-size="17" font-weight="bold" text-anchor="middle">去冗余</text>
+  <text x="1289" y="128" font-size="14.5">· 训练集激活率</text>
+  <text x="1303" y="150" font-size="14.5">&lt; 0.5% 的实体去掉</text>
+  <text x="1289" y="176" font-size="14.5">· 激活 φ ≥ 0.8 的</text>
+  <text x="1303" y="198" font-size="14.5">实体对贪心合并</text>
+  <text x="1289" y="228" font-size="14.5">NACC 实体 40 → 35</text>
+
+  <!-- 区域一箭头 -->
+  <line x1="240" y1="170" x2="273" y2="170" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="500" y1="170" x2="533" y2="170" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="760" y1="170" x2="793" y2="170" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="1010" y1="170" x2="1043" y2="170" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="1240" y1="170" x2="1273" y2="170" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 紧凑知识库 -->
+  <rect x="535" y="292" width="940" height="52" rx="8" fill="#e3edf9" stroke="#1f5fa8" stroke-width="1.8"/>
+  <text x="1005" y="325" font-size="17" text-anchor="middle" fill="#123e73">紧凑知识库 K = {（字段 f，实体 k，方向 s，切点 c）}；实体名经 Qwen3-Embedding 得文本向量（可选）</text>
+  <line x1="1375" y1="270" x2="1375" y2="290" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- ===== 区域二：柔性知识嵌入诊断模型 ===== -->
+  <rect x="12" y="382" width="1476" height="406" rx="10" fill="#f7faf4" stroke="#a8c497" stroke-width="1.5"/>
+  <text x="30" y="414" font-size="21" font-weight="bold" fill="#2f5a1f">② 柔性知识嵌入模型</text>
+  <text x="1470" y="414" font-size="15" fill="#5a6b80" text-anchor="end">替换原方案的 R-GCN / DistMult 知识表示模块</text>
+
+  <!-- 输入 -->
+  <rect x="30" y="440" width="200" height="96" rx="8" fill="#fff" stroke="#7aa35f" stroke-width="1.5"/>
+  <text x="130" y="466" font-size="16" font-weight="bold" text-anchor="middle">临床字段 x_f</text>
+  <text x="44" y="492" font-size="14">认知测验、NPI-Q、FAQ、</text>
+  <text x="44" y="514" font-size="14">病史、人口学（标准化）</text>
+  <rect x="30" y="550" width="200" height="72" rx="8" fill="#fff" stroke="#7aa35f" stroke-width="1.5"/>
+  <text x="130" y="576" font-size="16" font-weight="bold" text-anchor="middle">缺失标记 μ_f</text>
+  <text x="44" y="602" font-size="14">原始值空或 −4 / −1</text>
+  <rect x="30" y="636" width="200" height="72" rx="8" fill="#fff" stroke="#7aa35f" stroke-width="1.5"/>
+  <text x="130" y="662" font-size="16" font-weight="bold" text-anchor="middle">MRI 表示</text>
+  <text x="44" y="688" font-size="14">随机投影 64 维 / 3D CNN</text>
+
+  <!-- 知识激活链 -->
+  <rect x="275" y="440" width="235" height="96" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.6"/>
+  <text x="392" y="466" font-size="16" font-weight="bold" text-anchor="middle">有符号距离</text>
+  <text x="392" y="496" font-size="16" text-anchor="middle" font-style="italic">m_f = s·(x_f − c) / σ_f</text>
+  <text x="392" y="522" font-size="13.5" text-anchor="middle" fill="#555">m_f &gt; 0 即知识判为异常</text>
+
+  <rect x="545" y="440" width="265" height="96" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.6"/>
+  <text x="677" y="466" font-size="16" font-weight="bold" text-anchor="middle">软激活（柔性嵌入）</text>
+  <text x="677" y="496" font-size="16" text-anchor="middle" font-style="italic">p_f = σ((m_f − δ_f) / τ_f)</text>
+  <text x="677" y="522" font-size="13.5" text-anchor="middle" fill="#555">δ_f、τ_f 可学；损失加 λ·mean(δ²)</text>
+
+  <rect x="845" y="440" width="235" height="96" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.6"/>
+  <text x="962" y="466" font-size="16" font-weight="bold" text-anchor="middle">noisy-OR 聚到实体</text>
+  <text x="962" y="496" font-size="16" text-anchor="middle" font-style="italic">a_k = 1 − Π_{f→k}(1 − p_f)</text>
+  <text x="962" y="522" font-size="13.5" text-anchor="middle" fill="#555">缺失字段不参与（p_f = 0）</text>
+
+  <line x1="230" y1="488" x2="273" y2="488" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="510" y1="488" x2="543" y2="488" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="810" y1="488" x2="843" y2="488" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <!-- 知识库到有符号距离 -->
+  <path d="M 700 344 L 700 372 L 392 372 L 392 438" fill="none" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#arb)"/>
+  <text x="404" y="400" font-size="14.5" fill="#1f5fa8">s, c（字段 → 实体分组）</text>
+
+  <!-- token 序列 -->
+  <rect x="275" y="566" width="805" height="142" rx="8" fill="#fff" stroke="#7aa35f" stroke-width="1.5"/>
+  <text x="290" y="592" font-size="16" font-weight="bold">token 序列（每个字段、每个实体、MRI、CLS 各一个 token，d = 64）</text>
+  <rect x="292" y="608" width="80" height="40" rx="5" fill="#eeeeee" stroke="#888"/>
+  <text x="332" y="634" font-size="14.5" text-anchor="middle">CLS</text>
+  <rect x="384" y="608" width="110" height="40" rx="5" fill="#eef5e8" stroke="#7aa35f"/>
+  <text x="439" y="634" font-size="14.5" text-anchor="middle">MRI token</text>
+  <rect x="506" y="608" width="290" height="40" rx="5" fill="#eef5e8" stroke="#7aa35f"/>
+  <text x="651" y="634" font-size="14.5" text-anchor="middle">字段 token：x_f·w_f + id_f + μ_f·e_miss,f</text>
+  <rect x="808" y="608" width="258" height="40" rx="5" fill="#e3edf9" stroke="#1f5fa8"/>
+  <text x="937" y="634" font-size="14.5" text-anchor="middle">实体 token：id_k + a_k·u_k</text>
+  <text x="290" y="684" font-size="13.5" fill="#555">id_k 可换成实体名文本向量的线性投影；字段与实体 token 之间不加图结构偏置（S1 证明 PrimeKG 路径结构无增益）</text>
+  <line x1="962" y1="536" x2="962" y2="606" stroke="#1f5fa8" stroke-width="2" marker-end="url(#arb)"/>
+  <path d="M 230 520 L 255 520 L 255 672 L 230 672" fill="none" stroke="#444" stroke-width="1.6"/>
+  <line x1="230" y1="586" x2="255" y2="586" stroke="#444" stroke-width="1.6"/>
+  <line x1="255" y1="628" x2="290" y2="628" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- Transformer 与输出 -->
+  <rect x="1120" y="566" width="170" height="142" rx="8" fill="#fff" stroke="#7aa35f" stroke-width="1.5"/>
+  <text x="1205" y="606" font-size="16" font-weight="bold" text-anchor="middle">Transformer</text>
+  <text x="1205" y="632" font-size="14.5" text-anchor="middle">2 层 × 4 头</text>
+  <text x="1205" y="656" font-size="14.5" text-anchor="middle">取 CLS</text>
+  <line x1="1080" y1="637" x2="1118" y2="637" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="1325" y="586" width="150" height="102" rx="8" fill="#fdf3e7" stroke="#c07a2c" stroke-width="1.6"/>
+  <text x="1400" y="620" font-size="16" font-weight="bold" text-anchor="middle">诊断</text>
+  <text x="1400" y="648" font-size="14.5" text-anchor="middle">NC / MCI / 痴呆</text>
+  <text x="1400" y="672" font-size="13.5" text-anchor="middle" fill="#555">交叉熵 + λ·正则</text>
+  <line x1="1290" y1="637" x2="1323" y2="637" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 消融档说明 -->
+  <rect x="1120" y="440" width="355" height="112" rx="8" fill="#fbfbfb" stroke="#999" stroke-dasharray="5,4"/>
+  <text x="1134" y="464" font-size="15" font-weight="bold">纵向消融（同一模型只换激活方式）</text>
+  <text x="1134" y="488" font-size="13.5">hard：p_f = 1[m_f &gt; 0]（DemRKG 的一刀切）</text>
+  <text x="1134" y="510" font-size="13.5">soft_noprior：p_f = σ(w_f z_f + b_f)，只用分组</text>
+  <text x="1134" y="532" font-size="13.5">noent：不要实体 token（无知识）</text>
+
+  <text x="30" y="768" font-size="14" fill="#555">符号：σ 为 sigmoid；σ_f 为字段 f 在训练集上的标准差；λ 控制“知识—数据”之间的柔性：λ→∞ 且 τ→0 退化为一刀切，λ = 0 只保留知识给的方向与分组。</text>
+<!-- ===== 区域三：冻结主干残差融合 ===== -->
+<rect x="12" y="808" width="1476" height="240" rx="10" fill="#fdf5f3" stroke="#d9a59b" stroke-width="1.5"/>
+<text x="30" y="840" font-size="21" font-weight="bold" fill="#8b2a20">③ 冻结主干的残差融合（权重固定，三个数据集相同）</text>
+<text x="1385" y="840" font-size="15" fill="#5a6b80" text-anchor="end">不再训练，同一种子配对</text>
+<rect x="30" y="860" width="270" height="120" rx="8" fill="#fff" stroke="#777" stroke-width="1.6"/>
+<text x="165.0" y="887" font-size="16.5" font-weight="bold" text-anchor="middle">DemRKGL（冻结）</text>
+<text x="165.0" y="912" font-size="14.5" text-anchor="middle">原方案权重不动</text>
+<text x="165.0" y="934" font-size="14.5" text-anchor="middle">输出概率 P_base</text>
+<text x="165.0" y="956" font-size="14.5" text-anchor="middle" fill="#8b2a20" font-weight="bold">权重 1/2</text>
+<rect x="330" y="860" width="270" height="120" rx="8" fill="#fff" stroke="#777" stroke-width="1.6"/>
+<text x="465.0" y="887" font-size="16.5" font-weight="bold" text-anchor="middle">树模型（冻结）</text>
+<text x="465.0" y="912" font-size="14.5" text-anchor="middle">XGBoost、LightGBM、随机森林</text>
+<text x="465.0" y="934" font-size="14.5" text-anchor="middle">概率平均 P_tree</text>
+<text x="465.0" y="956" font-size="14.5" text-anchor="middle" fill="#8b2a20" font-weight="bold">权重 1/4</text>
+<rect x="1205" y="860" width="270" height="120" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="1340.0" y="887" font-size="16.5" font-weight="bold" text-anchor="middle">柔性知识嵌入（冻结）</text>
+<text x="1340.0" y="912" font-size="14.5" text-anchor="middle">来自 ②，用 ① 的知识库</text>
+<text x="1340.0" y="934" font-size="14.5" text-anchor="middle">输出概率 P_soft</text>
+<text x="1340.0" y="956" font-size="14.5" text-anchor="middle" fill="#8b2a20" font-weight="bold">权重 1/4</text>
+<rect x="690" y="860" width="425" height="120" rx="8" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<text x="902.5" y="887" font-size="16.5" font-weight="bold" text-anchor="middle">融合诊断</text>
+<text x="902.5" y="912" font-size="14.5" text-anchor="middle" font-style="italic">P = P_base + 1/2·[ (P_soft + P_tree)/2 − P_base ]</text>
+<text x="902.5" y="934" font-size="14.5" text-anchor="middle">= 1/2·P_base + 1/4·P_soft + 1/4·P_tree</text>
+<text x="902.5" y="956" font-size="14.5" text-anchor="middle">NC / MCI / 痴呆</text>
+<path d="M 165 980 L 165 1000 L 780 1000 L 780 984" fill="none" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="600" y1="920" x2="687" y2="920" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1205" y1="920" x2="1118" y2="920" stroke="#1f5fa8" stroke-width="2" marker-end="url(#arb)"/>
+<path d="M 1400 688 L 1400 857" fill="none" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#arb)"/>
+<text x="30" y="1034" font-size="14" fill="#555">对照：柔性嵌入换成无知识的同结构模型（检验知识贡献）；DemRKGL 五个种子平均（排除“多模型平均”本身）；逐一去掉三个部分（消融）。</text>
+</svg>

@@ -1,0 +1,100 @@
+# src：KG 大作业实验代码
+
+依赖用 uv 管理（`pyproject.toml` + `uv.lock`，Python 3.13，默认源清华镜像）。都在 `src/` 下执行，首次运行前 `~/.local/bin/uv sync`。
+
+数据不复制：直接读同课程 Task4 目录（`../../20261126-Task4-DemRKG知识引导测试评估/`）里的 `results/main/<D>/inputs.npz`（划分后、标准化后的输入，记录号、病人号、激活实体）、`data/primekg/kg.csv`（原始 PrimeKG）和 DemRKG 种子表；Task4 基线的逐病人预测也从那里读。
+
+## 文件
+
+| 文件 | 作用 |
+| --- | --- |
+| `common.py` | 路径、10 个种子、各数据集输入列名、读取 Task4 输入、评估指标（与仓库定义相同） |
+| `build_vgraph.py` | S1：只用 PrimeKG 路径构建临床变量知识图（字段节点 + 实体节点 + 中介隐节点），输出 `../data/vgraph/<D>/` |
+| `train_vkg.py` | S1：变量图 Transformer（每个字段 / 实体 / 中介一个 token，图距离作注意力偏置，可选 k 跳屏蔽、图先验初始化），方案 `path` / `random` / `none` |
+| `analyze_s1.py` | 指标汇总、按种子与按病人的配对统计（bootstrap CI、置换检验、Holm）；`--tune` 只看验证集随轮数的变化 |
+| `fast_paired.py` | 病人级配对统计的向量化实现（Task4 已与仓库原函数逐项核对） |
+| `tune_s1.sh` / `probe_s1.sh` / `probe_nacc.sh` | S1 调参与探针队列（只看验证集） |
+| `main_s1.sh` | S1 主结果：选定配置 × 10 种子 |
+| `soft_prior.py` | S2a：把 DemRKG 的 0/1 激活规则改写成到阈值的有符号距离（种子表先验），加缺失标记，输出 `../data/prior/<D>/` |
+| `train_soft.py` | S2a / S2b：柔性知识嵌入模型（`--act pub/hard/soft/soft_noprior/noent`，`--miss`，`--mri`，`--train-frac`，`--prior` 选知识库，`--ent-emb` 实体文本嵌入） |
+| `mri_cache.py` / `mri_cnn.py` | S2a：MRI 裁剪缓存到 32³；小 3D CNN 的 5 折交叉拟合 logit |
+| `tune_s2a*.sh` / `main_s2a.sh` / `lowdata_s2a.sh` | S2a 调参、主结果、少量数据队列 |
+| `field_dict.py` | S2b：映射字段的量表说明和编码（LLM 输入，不含阈值） |
+| `kb_inputs.py` | S2b：本机准备智能体输入（字段说明、PrimeKG 层级邻居、种子规则），导出 PrimeKG 表型 / 疾病名 |
+| `kb_agent.py` | S2b（GPU 服务器）：图智能体，向量检索 + LLM 生成方向 / 切点 / 锚点，自一致；`--verify` 核验轮（喂训练集证据） |
+| `build_llm_prior.py` | S2b：智能体输出 → 知识先验（`llm_rule` / `llm_full` / `llm_compact`）；`--evidence` 写核验证据；`--guard` 方向约束 |
+| `llm_diag.py` | S2b：LLM 零样本直接诊断（`prep` 本机准备、`run` 服务器、`eval` 本机算指标） |
+| `s2b_runs.sh` | S2b：LLM 知识库 × 全量 / 10% 数据 × 10 种子 |
+| `baselines.py` / `analyze_s3.sh` | S3：表格强基线（LR / RF / XGBoost / LightGBM，按验证集选参，10 种子，全量与 10%）与横向配对统计 |
+| `llm_cost.py` | S3（GPU 服务器）：用各模型分词器精确统计 LLM token、读取参数量 |
+| `figures.py` | S3：结果图 F1–F4（PDF + PNG，数字全部读结果文件） |
+| `appendix.py` | 附件「实验记录报告」：`datacheck` 重算数据概况（类别、缺失率、MRI 单模态探针）→ `../results/data_check/`；`figs` 出 A1–A5；`tables` 从结果文件生成指标汇总、配对统计、知识库逐字段对照的 LaTeX 表；`md` 把作业 README 的过程表转成 LaTeX |
+| `aibl_prior.py` | S4：把 ADNI 知识库的 4 个条目迁移成 AIBL 的知识先验和缺失标记 |
+| `aibl_diag.py` | S4：AIBL 诊断，仓库原模型 × 知识清洗 / 随机向量 / 标准化 |
+| `v2_fusion.py` | S4：冻结主干残差融合与全部配对统计，输出 `../results/v2/` |
+| `figures_report.py` / `figures_v2.py` | 报告用结果图 R1–R4 / R5–R6 |
+| `ref_kqc_fusion.py` / `ref_kqc_aibl.py` | S4 之前对参考项目 KQC-GraphRAG 的探索性核对 |
+| `svg2pdf.py` | 手写 SVG 方案图 → 纯矢量 PDF（无界面 Chrome） |
+
+## 怎么跑（S1）
+
+```bash
+~/.local/bin/uv run python build_vgraph.py NACC ADNI --mediators 32
+bash tune_s1.sh NACC 3e-4          # 调参，结果在 ../results/s1_tune/
+~/.local/bin/uv run python analyze_s1.py --tag s1_tune/lr3e-4_mh0 --tune --datasets NACC
+bash main_s1.sh                    # 主结果，../results/s1_main_A/
+~/.local/bin/uv run python analyze_s1.py --tag s1_main_A --epoch 10 --datasets NACC ADNI
+```
+
+## 怎么跑（S2）
+
+```bash
+~/.local/bin/uv run python soft_prior.py NACC ADNI          # 种子表先验
+bash main_s2a.sh; bash lowdata_s2a.sh                       # S2a 主结果、少量数据
+~/.local/bin/uv run python kb_inputs.py                     # S2b 智能体输入，传到 <server>:~/kg_s2b/kb/
+# GPU 服务器 ~/kg_s2b/：
+#   ~/.venv/bin/python kb_agent.py --model Qwen3.5-9B --samples 5
+#   （本机 build_llm_prior.py --evidence 后传回证据）~/.venv/bin/python kb_agent.py --model Qwen3.5-9B --verify
+#   CUDA_VISIBLE_DEVICES=1 ~/.venv/bin/python llm_diag.py run --model Qwen3.5-9B
+# 取回 out/kb_*.json、out/ent_text_*.npz、out/diag_*.npz 到 ../data/kb/ 后：
+~/.local/bin/uv run python build_llm_prior.py --model Qwen3.5-9B-verified --guard
+~/.local/bin/uv run python build_llm_prior.py --model Qwen3.5-9B-verified-guarded
+bash s2b_runs.sh
+~/.local/bin/uv run python llm_diag.py eval
+```
+
+## 怎么跑（S3 与报告）
+
+```bash
+~/.local/bin/uv run python baselines.py NACC ADNI                  # 表格基线（全量），../results/s3_base/
+~/.local/bin/uv run python baselines.py NACC ADNI --train-frac 0.1 # 10%，../results/s3_base_low/f0.1/
+bash analyze_s3.sh                                                 # 横向配对统计
+# 服务器：~/.venv/bin/python llm_cost.py → out/llm_cost.json，取回 ../data/kb/
+~/.local/bin/uv run python figures.py                              # F1–F4
+~/.local/bin/uv run python appendix.py datacheck figs tables md    # 附件的图表
+cd ../report/latex && latexmk -xelatex 报告.tex
+cd ../附件 && latexmk -xelatex 实验记录报告.tex
+```
+
+服务器只用 `~/.venv`（transformers 5.23、torch 2.11），模型在 `~/models/`（Qwen3.5-9B / 4B / 2B 已有，Qwen3-Embedding-0.6B 从 ModelScope 下）。没装 vLLM，因为它会替换共用环境的 torch。
+
+长任务放 screen：`screen -dmS <名> bash -c 'bash main_s1.sh'`。`train_vkg.py` 跳过已有 `metrics_seed_*.json` 的种子，中断后重跑同一命令即可续上。
+
+## 输出
+
+- `../results/<tag>/<D>/<方案>/`：`history_seed_*.csv`（逐轮 loss 与指标）、`metrics_seed_*.json`（最后一轮及中间轮次的验证 / 测试指标、学到的偏置表）、`pred_{train,val,test}_seed_<种子>_ep<轮>.npz`
+- `../results/<tag>/<D>/config.json`：超参与图统计
+- `../results/<tag>/_汇总/`：`指标汇总_ep<轮>.csv`、`逐种子指标_ep<轮>.csv`、`配对统计_ep<轮>.csv`
+- `../logs/`：建图、调参、主结果日志
+
+## 怎么跑（S4）
+
+```bash
+~/.local/bin/uv run python aibl_prior.py
+~/.local/bin/uv run python aibl_diag.py kqc kqc_reduce kqc_random demrkg_std nokg_std kqc_std   # 每个变体约 2–3 分钟，可分开并行
+~/.local/bin/uv run python train_soft.py AIBL --act soft --lam 1 --prior-lr 0.03 --miss --prior llm_full_Qwen3.5-9B-verified-guarded --tag v2_aibl
+~/.local/bin/uv run python train_soft.py AIBL --act noent --miss --tag v2_aibl
+~/.local/bin/uv run python baselines.py AIBL --models rf xgb lgbm
+for d in NACC ADNI AIBL; do ~/.local/bin/uv run python v2_fusion.py run $d & done; wait
+~/.local/bin/uv run python v2_fusion.py summary; ~/.local/bin/uv run python figures_v2.py
+```

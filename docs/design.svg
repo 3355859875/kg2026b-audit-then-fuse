@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="872" viewBox="0 0 1500 872" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1500" height="872" fill="#ffffff"/>
+
+  <!-- 列一：数据与划分 -->
+  <rect x="14" y="14" width="370" height="844" rx="10" fill="#f6f6f6" stroke="#aaa" stroke-width="1.4"/>
+  <text x="34" y="48" font-size="20" font-weight="bold">数据与划分（沿用 Task4）</text>
+  <rect x="32" y="66" width="334" height="176" rx="8" fill="#fff" stroke="#888"/>
+  <text x="48" y="94" font-size="16.5" font-weight="bold">NACC（输入不含 mmse / moca / cdr）</text>
+  <text x="48" y="122" font-size="15">训练 2,372 · 验证 594 · 测试 742</text>
+  <text x="48" y="148" font-size="15">NC / MCI / 痴呆 ≈ 57% / 24% / 19%</text>
+  <text x="48" y="174" font-size="15">特征 160：临床 53 + 生物 43 + MRI 64</text>
+  <text x="48" y="200" font-size="15">知识：61 个映射字段 → 33 个实体</text>
+  <text x="48" y="226" font-size="13.5" fill="#555">一人一条记录；按病人划分</text>
+  <rect x="32" y="256" width="334" height="176" rx="8" fill="#fff" stroke="#888"/>
+  <text x="48" y="284" font-size="16.5" font-weight="bold">ADNI（输入含 mmse、cdr）</text>
+  <text x="48" y="312" font-size="15">训练 535 · 验证 134 · 测试 168</text>
+  <text x="48" y="338" font-size="15">NC / MCI / 痴呆 ≈ 25% / 57% / 18%</text>
+  <text x="48" y="364" font-size="15">特征 117：临床 14 + 生物 39 + MRI 64</text>
+  <text x="48" y="390" font-size="15">知识：38 个映射字段 → 22 个实体</text>
+  <text x="48" y="416" font-size="13.5" fill="#555">测试集小，置信区间宽</text>
+  <rect x="32" y="446" width="334" height="244" rx="8" fill="#fff" stroke="#888"/>
+  <text x="48" y="474" font-size="16.5" font-weight="bold">MRI-Clinic 数据特点（v2 第三条）</text>
+  <text x="48" y="502" font-size="14.5">· 仓库 MRI 特征是未训练 3D CNN 的</text>
+  <text x="62" y="524" font-size="14.5">随机投影，单独 AUC 仅 0.54–0.56</text>
+  <text x="48" y="550" font-size="14.5">· 预处理把缺失替换成 0，中位数</text>
+  <text x="62" y="572" font-size="14.5">填补从未生效；NACC 96 个临床</text>
+  <text x="62" y="594" font-size="14.5">字段里 95 个有缺失</text>
+  <text x="48" y="620" font-size="14.5">· 知识实体由同一批字段按阈值算出，</text>
+  <text x="62" y="642" font-size="14.5">与输入高度冗余</text>
+  <text x="48" y="670" font-size="13.5" fill="#555">→ 缺失标记、MRI CNN、柔性激活</text>
+
+  <!-- 列二：实验阶段 -->
+  <rect x="402" y="14" width="690" height="844" rx="10" fill="#f3f7fc" stroke="#9db7d8" stroke-width="1.4"/>
+  <text x="422" y="48" font-size="20" font-weight="bold" fill="#1f3f6e">实验阶段（每阶段看完结果再定下一步）</text>
+
+  <g font-size="14.5">
+    <rect x="420" y="66" width="654" height="104" rx="8" fill="#fff" stroke="#6b8fbf"/>
+    <text x="436" y="92" font-size="16.5" font-weight="bold">S1 结构先验：PrimeKG 路径变量图作注意力偏置</text>
+    <text x="436" y="118">对照：同度序列随机重连图、不用图；五种融合方式（偏置初值、k 跳屏蔽等）</text>
+    <text x="436" y="144">结果：路径图 = 随机图 = 不用图</text>
+    <rect x="964" y="128" width="96" height="28" rx="14" fill="#f4dede" stroke="#b55"/>
+    <text x="1012" y="147" text-anchor="middle" fill="#8b2a2a" font-size="14">不成立</text>
+
+    <rect x="420" y="182" width="654" height="104" rx="8" fill="#fff" stroke="#6b8fbf"/>
+    <text x="436" y="208" font-size="16.5" font-weight="bold">S2a 柔性嵌入 + 缺失标记 + MRI CNN（全量数据）</text>
+    <text x="436" y="234">激活方式：pub / hard / soft / soft_noprior / noent；λ 扫描；知识参数单独学习率</text>
+    <text x="436" y="260">结果：soft 不显著好于 DemRKGL，也不显著好于 hard</text>
+    <rect x="964" y="244" width="96" height="28" rx="14" fill="#f4dede" stroke="#b55"/>
+    <text x="1012" y="263" text-anchor="middle" fill="#8b2a2a" font-size="14">不成立</text>
+
+    <rect x="420" y="298" width="654" height="104" rx="8" fill="#fff" stroke="#6b8fbf"/>
+    <text x="436" y="324" font-size="16.5" font-weight="bold">少量数据：训练集 10% / 25% / 50%（超参不再调）</text>
+    <text x="436" y="350">10% NACC：soft 比 noent、hard 测试 AUC 高约 0.01（验证集同向）</text>
+    <text x="436" y="376">但 soft_noprior 一样好 → 起作用的是知识分组，不是阈值</text>
+    <rect x="964" y="360" width="96" height="28" rx="14" fill="#dff0dc" stroke="#5a9a4a"/>
+    <text x="1012" y="379" text-anchor="middle" fill="#2f6a22" font-size="14">10% 成立</text>
+
+    <rect x="420" y="414" width="654" height="130" rx="8" fill="#fff" stroke="#6b8fbf"/>
+    <text x="436" y="440" font-size="16.5" font-weight="bold">S2b 图智能体知识库接回柔性模型（全量 + 10%）</text>
+    <text x="436" y="466">消融链：第一轮 → + 数据核验 → + 方向约束；规则 / 锚点拆开；</text>
+    <text x="436" y="490">去冗余；实体文本嵌入；9B / 4B / 2B 构建</text>
+    <text x="436" y="516">结果：不优于手写知识库；去冗余全量下不掉点</text>
+    <rect x="964" y="500" width="96" height="28" rx="14" fill="#f4dede" stroke="#b55"/>
+    <text x="1012" y="519" text-anchor="middle" fill="#8b2a2a" font-size="14">不成立</text>
+
+    <rect x="420" y="556" width="654" height="134" rx="8" fill="#fff" stroke="#6b8fbf"/>
+    <text x="436" y="582" font-size="16.5" font-weight="bold">S3 横向对比</text>
+    <text x="436" y="608">Task4：DemRKGL、PrimeKGL、无知识；表格强基线：逻辑回归、</text>
+    <text x="436" y="632">随机森林、XGBoost、LightGBM（各带 / 不带缺失标记）；</text>
+    <text x="436" y="656">LLM 零样本直接诊断（Qwen3.5 9B / 4B / 2B）</text>
+    <text x="436" y="680" fill="#555" font-size="13.5">全部同一划分、同一 10 个种子、同一组病人</text>
+  </g>
+  <line x1="747" y1="170" x2="747" y2="180" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="747" y1="286" x2="747" y2="296" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="747" y1="402" x2="747" y2="412" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="747" y1="544" x2="747" y2="554" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 列三：评估与判定 -->
+  <rect x="1110" y="14" width="376" height="844" rx="10" fill="#fdf6ee" stroke="#d9b48a" stroke-width="1.4"/>
+  <text x="1130" y="48" font-size="20" font-weight="bold" fill="#7a4410">评估与判定（看结果前定）</text>
+  <g font-size="14.5">
+    <rect x="1128" y="66" width="340" height="150" rx="8" fill="#fff" stroke="#c07a2c"/>
+    <text x="1144" y="94" font-size="16.5" font-weight="bold">选择与确认分开</text>
+    <text x="1144" y="122">· 轮数、λ、超参只看验证集</text>
+    <text x="1144" y="148">· 测试集每个配置只看一次</text>
+    <text x="1144" y="174">· 固定轮数取最后一轮</text>
+    <text x="1144" y="200">· 10 个种子：51 37 67 … 83</text>
+
+    <rect x="1128" y="230" width="340" height="206" rx="8" fill="#fff" stroke="#c07a2c"/>
+    <text x="1144" y="258" font-size="16.5" font-weight="bold">配对统计</text>
+    <text x="1144" y="286">· 10 个种子的指标先平均</text>
+    <text x="1144" y="312">· 按病人整体重抽：bootstrap</text>
+    <text x="1158" y="334">95% 置信区间（2,000 次）</text>
+    <text x="1144" y="360">· 置换检验 p 值（2,000 次）</text>
+    <text x="1144" y="386">· Holm 校正（跨数据集）</text>
+    <text x="1144" y="412">· 逐种子 Wilcoxon 只作参考</text>
+
+    <rect x="1128" y="450" width="340" height="240" rx="8" fill="#fff" stroke="#c07a2c"/>
+    <text x="1144" y="478" font-size="16.5" font-weight="bold">第一阶段主结论的条件</text>
+    <text x="1144" y="506">NACC 或 ADNI 上，测试集 AUC</text>
+    <text x="1144" y="530">或 F1 对 DemRKGL 的病人级</text>
+    <text x="1144" y="554">配对差 Holm p &lt; 0.05，</text>
+    <text x="1144" y="580">且 soft 显著好于同模型 hard</text>
+    <text x="1144" y="604">（提升来自柔性嵌入而非结构）</text>
+    <text x="1144" y="636">附加：验证集与测试集方向</text>
+    <text x="1144" y="660">相反时不下结论</text>
+  </g>
+<rect x="32" y="704" width="334" height="140" rx="8" fill="#fff" stroke="#888"/>
+<text x="48" y="732" font-size="16.5" font-weight="bold">AIBL（融合阶段加入）</text>
+<text x="48" y="760" font-size="15">训练 329 · 验证 83 · 测试 104</text>
+<text x="48" y="786" font-size="15">临床字段只有 7 个，含 mmse、cdr</text>
+<text x="48" y="812" font-size="15">原流程不做标准化</text>
+<text x="48" y="834" font-size="13.5" fill="#555">知识库从 ADNI 迁移，不再调 LLM</text>
+<line x1="747" y1="690" x2="747" y2="702" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+<g font-size="14.5"><rect x="420" y="704" width="654" height="140" rx="8" fill="#fdf5f3" stroke="#c0392b" stroke-width="2"/>
+<text x="436" y="730" font-size="16.5" font-weight="bold">S4 冻结主干残差融合 + AIBL 诊断</text>
+<text x="436" y="756">融合系统对 DemRKGL：三个数据集、两个指标全部显著</text>
+<text x="436" y="782">换成无知识模型：没有显著差 → 提升不来自知识</text>
+<text x="436" y="808">AIBL：知识清洗换随机向量结果不变；只补标准化，</text>
+<text x="436" y="830">提升幅度相当</text>
+<rect x="964" y="740" width="96" height="28" rx="14" fill="#dff0dc" stroke="#5a9a4a"/><text x="1012" y="759" text-anchor="middle" fill="#2f6a22" font-size="14">成立</text>
+<rect x="964" y="780" width="96" height="28" rx="14" fill="#f4dede" stroke="#b55"/><text x="1012" y="799" text-anchor="middle" fill="#8b2a2a" font-size="14">知识不成立</text></g>
+<g font-size="14.5"><rect x="1128" y="704" width="340" height="140" rx="8" fill="#fdf5f3" stroke="#c0392b" stroke-width="2"/>
+<text x="1144" y="730" font-size="16.5" font-weight="bold">融合阶段主判定</text>
+<text x="1144" y="756">融合系统对 DemRKGL，</text>
+<text x="1144" y="780">3 个数据集 × {F1, AUC} 共 6 个</text>
+<text x="1144" y="804">检验一起做 Holm，p &lt; 0.05</text>
+<text x="1144" y="828">且验证集同向</text></g>
+</svg>
