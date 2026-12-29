@@ -4,7 +4,7 @@ Course project (KG2026B). Three-class diagnosis (NC / MCI / dementia) on NACC, A
 
 The project asks two separate questions: can the baseline be improved reliably, and when does knowledge actually help?
 
-**Short answer.** With complete data, fusion beats the baseline but knowledge adds nothing. When the training data lacks information (the target patients took different cognitive tests), LLM-supplied test correspondences help, confirmed on 2,137 patients never scored before and on two external cohorts. How much they help can be forecast from the source population alone.
+**Short answer.** With complete data, fusion beats the baseline but knowledge adds nothing. When the training data lacks information (the target patients took different cognitive tests), LLM-supplied test correspondences help, confirmed on 2,137 patients never scored before and on two external cohorts. How much they help can be forecast from the source population alone. Even when the two sites share no equivalent test, or only 10 unlabelled target patients are available, knowledge still recovers most of the gain.
 
 ![Method](../docs/method.svg)
 
@@ -61,6 +61,28 @@ Developed on NACC only; protocol committed before any external score ([docs/v5_r
 - **Reverse transfer** (train on ADNI or AIBL, diagnose 1,918 NACC patients): 5 of 8. All four AIBL-to-NACC tests passed (AUC 0.587 to 0.827 vs shared fields); ADNI-to-NACC passed only one.
 - **The gain can be forecast.** Expected value = out-of-fold AUC on the source population with the tests minus without them. A line fitted on 28 NACC scenarios and frozen predicted 32 external scenarios with Spearman 0.74 and mean absolute error 0.036 (0.087 when always guessing the mean). Forecasts are coarse when the expected value is small. The scenarios share patients and are not independent.
 
+### No equivalent test, few patients
+
+Main setting: only age, sex and APOE are shared. One fixed hyper-parameter set for every arm, developed on NACC only, protocol committed before any external score ([docs/v6_registration.md](../docs/v6_registration.md)).
+
+- **Function coordinates.** The LLM judges which tests measure the same cognitive function. Connected components of that graph become shared coordinates, and each site maps its own tests onto them. The batteries were split so that no target test had an equivalent on the source side.
+- **Few patients.** Correspondence and calibration use only n unlabelled target patients. The data-driven control uses the same patients and the same one-to-one constraint.
+
+AUC:
+
+| | NACC to ADNI | NACC to AIBL | ADNI to NACC | AIBL to NACC |
+| --- | --- | --- | --- | --- |
+| No equivalent test: regression imputation | 0.544 | 0.566 | 0.525 | 0.607 |
+| **No equivalent test: function coordinates** | **0.766** | **0.855** | **0.717** | **0.807** |
+| Upper bound: equivalent tests available | 0.771 | 0.855 | 0.733 | 0.813 |
+| 10 patients: guessed from correlations | 0.747 | 0.797 | 0.705 | 0.805 |
+| **10 patients: LLM correspondence** | **0.789** | **0.854** | **0.741** | **0.809** |
+
+- Primary tests passed: 16 of 16 (function coordinates vs shared fields only and vs regression imputation) and 8 of 8 (LLM vs guessed correspondence with 10 patients).
+- Stricter content controls with 10 patients (guessed, shuffled graph, all tests pooled into one score): 11 of 12.
+- Matching the AUC of "LLM + 10 patients" took the data-driven control about 145 patients (NACC to AIBL), 75 (ADNI to NACC) and 14 (AIBL to NACC). On NACC to ADNI all 418 were not enough.
+- Limits: the splits and the three-field restriction are constructed, not real site configurations. With 30 shared fields the gain is small and only in AUC. Substituting a same-function test directly works as well as the coordinates, and routing through PrimeKG phenotype nodes is no better.
+
 ### MRI check
 
 Crops share one orientation, but image types are mixed: about 12% of NACC crops have a different contrast, 403 of 837 ADNI crops are grey-matter maps, and AIBL crops are not registered. A cross-fitted 3D ResNet raised image-only AUC on NACC from about 0.54 (the untrained features used by the baseline) to 0.757, yet added nothing to the clinical table (0.9309 to 0.9313, cross-validation), so it is not part of the system.
@@ -72,7 +94,7 @@ Crops share one orientation, but image types are mixed: about 12% of NACC crops 
 | `src/` | All code; [`src/README.md`](../src/README.md) (Chinese) lists every script and command |
 | `data/kb/` | LLM-built knowledge bases, instrument descriptions, test correspondences |
 | `results/` | Aggregate metrics and paired statistics |
-| `docs/` | Method and design diagrams, registrations of stages 5 to 7 |
+| `docs/` | Method and design diagrams, registrations of stages 5 to 8 |
 
 | Stage | Main scripts |
 | --- | --- |
@@ -81,8 +103,9 @@ Crops share one orientation, but image types are mixed: about 12% of NACC crops 
 | S3 Tabular baselines | `baselines.py` |
 | S4 Residual fusion, AIBL diagnosis | `v2_fusion.py`, `aibl_diag.py` |
 | S5 Cross-battery transfer | `align_pairs.py`, `align_xver.py`, `v3_server.sh` |
-| S7 Case mix, reverse transfer, gain forecast | `v5_core.py`, `v5_run.py`, `v5_final.py`, `v5_summary.py` |
 | S6 Confirmation, external cohorts, TabPFN fusion, MRI | `align_xver.py`, `xcohort.py`, `v4_fusion.py`, `v4_mri.py`, `v4_orient.py` |
+| S7 Case mix, reverse transfer, gain forecast | `v5_core.py`, `v5_run.py`, `v5_final.py`, `v5_summary.py` |
+| S8 Function coordinates, few patients | `v6_graph.py`, `v6_core.py`, `v6_run.py`, `v6_few.py`, `v6_stats.py` |
 
 ## Reproducing
 

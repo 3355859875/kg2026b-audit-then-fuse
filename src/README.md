@@ -45,6 +45,10 @@
 | `v5_core.py` | S7：构成感知校准（加权分位数映射、EM 估计构成、后验校正）与迁移场景 |
 | `v5_export.py` / `v5_run.py` / `v5_final.py` | S7：导出去标识数组；服务器上的开发与剂量反应作业；冻结后的一次性评估 |
 | `v5_dev.py` / `v5_summary.py` / `figures_v5.py` | S7：第一轮本机开发；登记口径的汇总统计；结果图 R9 |
+| `v6_graph.py` | S8：LLM 建“测验 → 功能节点”的边和“是否同功能”的图（只读量表说明） |
+| `v6_core.py` / `v6_run.py` / `v6_few.py` | S8：功能坐标与各对照；没有等价测验的作业；病人很少的作业 |
+| `v6_dev.sh` / `v6_dev.py` / `v6_final.sh` / `v6_stats.py` | S8：开发作业与读数；冻结后的一次性外部评估；登记口径的统计 |
+| `v6_tables.py` / `figures_v6.py` | S8：附表；结果图 R10 |
 | `figures_v4.py` | 结果图 R7（知识对齐）、R8（影像类型平均图） |
 | `figures_v3.py` | 报告图 R7 |
 | `svg2pdf.py` | 手写 SVG 方案图 → 纯矢量 PDF（无界面 Chrome） |
@@ -147,4 +151,8 @@ for d in NACC ADNI AIBL; do ~/.local/bin/uv run python v2_fusion.py run $d & don
 # 服务器，开发（只用 NACC）：python v5_run.py mix <o2n|n2o> <30|3>；python v5_run.py dose <o2n|n2o> <子集号...>
 # 服务器，冻结后：python v5_final.py run <ADNI|AIBL|rADNI|rAIBL>；python v5_run.py ext <同上> <子集号...>
 ~/.local/bin/uv run python v5_summary.py <概率目录>; ~/.local/bin/uv run python figures_v5.py
+
+# S8（输入与 S7 相同，另需 in/graph.json = data/kb/graph_Qwen3.5-9B.json）
+# 服务器，开发（只用 NACC）：bash v6_dev.sh few; bash v6_dev.sh node；冻结后：bash v6_final.sh; python v6_stats.py final/out final/sum
+~/.local/bin/uv run python v6_tables.py; ~/.local/bin/uv run python figures_v6.py
 ```

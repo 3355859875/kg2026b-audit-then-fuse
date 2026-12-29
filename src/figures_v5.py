@@ -5,7 +5,7 @@ import pandas as pd
 from figures_report import COL, DARK, FULL, INK, LIGHT, MID, NAVY, PINK, RED, RESULTS, plt, save
 
 D = pd.read_csv(RESULTS / "v5/dose_NACC.csv"); C = pd.read_csv(RESULTS / "v5/收益预测_final.csv"); A = pd.read_csv(RESULTS / "v5/指标_final.csv").set_index(["target", "arm"])
-fig, (a, b) = plt.subplots(1, 2, figsize=(FULL, 2.25), gridspec_kw={"width_ratios": [1.35, 1], "wspace": .42})
+fig, (a, b) = plt.subplots(1, 2, figsize=(FULL, 2.0), gridspec_kw={"width_ratios": [1.35, 1], "wspace": .42})
 x = np.array([0, .31]); a.plot(x, .863 * x - .009, color=DARK, lw=1, ls="--", zorder=1)
 a.scatter(D.src_auc_full - D.src_auc_drop, D.auc_know - D.auc_reg, s=13, color=LIGHT, label="NACC 新旧两代（拟合直线用）", zorder=2)
 for t, n, c, m in (("ADNI", "NACC→ADNI", RED, "o"), ("AIBL", "NACC→AIBL", RED, "s"), ("rADNI", "ADNI→NACC", NAVY, "o"), ("rAIBL", "AIBL→NACC", NAVY, "s")):
