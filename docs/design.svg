@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="872" viewBox="0 0 1500 872" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1020" viewBox="0 0 1500 1020" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, sans-serif">
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1500" height="872" fill="#ffffff"/>
+  <rect x="0" y="0" width="1500" height="1020" fill="#ffffff"/>
 
   <!-- 列一：数据与划分 -->
-  <rect x="14" y="14" width="370" height="844" rx="10" fill="#f6f6f6" stroke="#aaa" stroke-width="1.4"/>
+  <rect x="14" y="14" width="370" height="992" rx="10" fill="#f6f6f6" stroke="#aaa" stroke-width="1.4"/>
   <text x="34" y="48" font-size="20" font-weight="bold">数据与划分（沿用 Task4）</text>
   <rect x="32" y="66" width="334" height="176" rx="8" fill="#fff" stroke="#888"/>
   <text x="48" y="94" font-size="16.5" font-weight="bold">NACC（输入不含 mmse / moca / cdr）</text>
@@ -35,7 +35,7 @@
   <text x="48" y="670" font-size="13.5" fill="#555">→ 缺失标记、MRI CNN、柔性激活</text>
 
   <!-- 列二：实验阶段 -->
-  <rect x="402" y="14" width="690" height="844" rx="10" fill="#f3f7fc" stroke="#9db7d8" stroke-width="1.4"/>
+  <rect x="402" y="14" width="690" height="992" rx="10" fill="#f3f7fc" stroke="#9db7d8" stroke-width="1.4"/>
   <text x="422" y="48" font-size="20" font-weight="bold" fill="#1f3f6e">实验阶段（每阶段看完结果再定下一步）</text>
 
   <g font-size="14.5">
@@ -81,7 +81,7 @@
   <line x1="747" y1="544" x2="747" y2="554" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
 
   <!-- 列三：评估与判定 -->
-  <rect x="1110" y="14" width="376" height="844" rx="10" fill="#fdf6ee" stroke="#d9b48a" stroke-width="1.4"/>
+  <rect x="1110" y="14" width="376" height="992" rx="10" fill="#fdf6ee" stroke="#d9b48a" stroke-width="1.4"/>
   <text x="1130" y="48" font-size="20" font-weight="bold" fill="#7a4410">评估与判定（看结果前定）</text>
   <g font-size="14.5">
     <rect x="1128" y="66" width="340" height="150" rx="8" fill="#fff" stroke="#c07a2c"/>
@@ -131,4 +131,24 @@
 <text x="1144" y="780">3 个数据集 × {F1, AUC} 共 6 个</text>
 <text x="1144" y="804">检验一起做 Holm，p &lt; 0.05</text>
 <text x="1144" y="828">且验证集同向</text></g>
+<rect x="32" y="856" width="334" height="136" rx="8" fill="#fff" stroke="#888"/>
+<text x="48" y="884" font-size="16.5" font-weight="bold">知识对齐的目标人群</text>
+<text x="48" y="910" font-size="15">NACC 换代：新 1,218 人、旧 919 人</text>
+<text x="48" y="934" font-size="15">外部：ADNI 837 人、AIBL 516 人</text>
+<text x="48" y="958" font-size="15">不用 mmse、cdr；外部队列不用影像</text>
+<text x="48" y="980" font-size="13.5" fill="#555">诊断标签只用于最后评估</text>
+<line x1="747" y1="844" x2="747" y2="853" stroke="#444" stroke-width="2" marker-end="url(#ar)"/>
+<g font-size="14.5"><rect x="420" y="856" width="654" height="136" rx="8" fill="#fdf5f3" stroke="#c0392b" stroke-width="2"/>
+<text x="436" y="882" font-size="16.5" font-weight="bold">S5 / S6 跨量表知识对齐：NACC 换代 → 外部队列</text>
+<text x="436" y="908">首轮测试（369 / 289 人）：8 项差值全为正，1 项显著</text>
+<text x="436" y="932">冻结方法，换 2,137 名未评估过的病人确认：5 / 8 显著</text>
+<text x="436" y="956">只用 NACC 训练，直接诊断 ADNI、AIBL：6 / 8 显著</text>
+<text x="436" y="980">知识内容（对猜的和打乱的对应）：5 / 8、4 / 8 显著</text>
+<rect x="964" y="908" width="96" height="28" rx="14" fill="#dff0dc" stroke="#5a9a4a"/><text x="1012" y="927" text-anchor="middle" fill="#2f6a22" font-size="14">多数成立</text></g>
+<g font-size="14.5"><rect x="1128" y="856" width="340" height="136" rx="8" fill="#fdf5f3" stroke="#c0392b" stroke-width="2"/>
+<text x="1144" y="882" font-size="16.5" font-weight="bold">知识对齐主判定</text>
+<text x="1144" y="908">对只用共有字段、对回归填补，</text>
+<text x="1144" y="932">2 个人群 × {F1, AUC} 共 8 个</text>
+<text x="1144" y="956">检验一起做 Holm，p &lt; 0.05</text>
+<text x="1144" y="980">每轮只算一次</text></g>
 </svg>

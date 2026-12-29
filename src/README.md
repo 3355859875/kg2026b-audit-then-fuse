@@ -36,7 +36,13 @@
 | `ref_kqc_fusion.py` / `ref_kqc_aibl.py` | S4 之前对参考项目 KQC-GraphRAG 的探索性核对 |
 | `align_agent.py` / `align_pairs.py` | S5（GPU 服务器）：LLM 找新旧测验的对应；前者单选（已弃用，留作对照），后者逐对判断 + 一对一匹配 |
 | `align_xver.py` | S5：准备 LLM 输入、导出去标识特征、汇总与配对统计 |
-| `v3_server.sh` / `v3_server.py` / `v3_models.py` | S5：服务器后台训练队列 |
+| `v3_server.sh` / `v3_server.py` / `v3_models.py` | S5 / S6：服务器后台训练队列 |
+| `xcohort.py` / `v4_ext.sh` | S6：NACC 训练、直接诊断外部队列 ADNI / AIBL 的特征导出、队列与统计 |
+| `v4_tabpfn.py` / `v4_fusion.py` | S6：TabPFN v2 预测与融合最终版（`val` 只比候选，`test` 只算登记的那一个） |
+| `v4_export.py` / `v4_orient.py` | S6：MRI 裁剪打包（只含数组）；逐张检查朝向与图像类型 |
+| `v4_mri.py` / `v4_stack.py` | S6：3D ResNet 交叉拟合；影像特征接到临床表上的增量检查 |
+| `v4_tab.py` / `v4_tabpfn_probe.py` | S6：TabPFN 与树模型的验证集探针 |
+| `figures_v4.py` | 结果图 R7（知识对齐）、R8（影像类型平均图） |
 | `figures_v3.py` | 报告图 R7 |
 | `svg2pdf.py` | 手写 SVG 方案图 → 纯矢量 PDF（无界面 Chrome） |
 
@@ -111,5 +117,22 @@ for d in NACC ADNI AIBL; do ~/.local/bin/uv run python v2_fusion.py run $d & don
 ~/.local/bin/uv run python align_xver.py export <临时目录>         # 去标识特征，连同 v3_*.py / v3_server.sh 传到服务器，bash v3_server.sh
 # 取回 out/*_o2n_*、out/*_n2o_* 到 ../results/v3_align/{o2n,n2o}/
 ~/.local/bin/uv run python align_xver.py summary val; ~/.local/bin/uv run python align_xver.py summary test
-~/.local/bin/uv run python figures_v3.py
+```
+
+## 怎么跑（S6）
+
+```bash
+# 独立确认：流程同 S5，换成 confirm
+~/.local/bin/uv run python align_xver.py export <临时目录> confirm   # 服务器 bash v3_server.sh 后取回预测
+~/.local/bin/uv run python align_xver.py summary confirm
+# 外部队列
+~/.local/bin/uv run python xcohort.py export <临时目录>              # 服务器 bash v4_ext.sh
+~/.local/bin/uv run python xcohort.py summary <预测目录>
+# 融合最终版（服务器装 tabpfn，权重 tabpfn-v2-clf.ckpt）：python v4_tabpfn.py NACC ADNI AIBL，取回后
+~/.local/bin/uv run python v4_fusion.py val; ~/.local/bin/uv run python v4_fusion.py test
+# 影像
+~/.local/bin/uv run --with nibabel python v4_export.py <影像目录> NACC ADNI AIBL
+~/.local/bin/uv run --with nibabel python v4_orient.py <影像目录>
+# 服务器：python v4_mri.py aux --folds 0 1 2 3 4 --aux；python v4_stack.py aux
+~/.local/bin/uv run python figures_v4.py <影像目录>
 ```
