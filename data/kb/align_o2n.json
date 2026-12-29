@@ -1,0 +1,246 @@
+{
+ "new": [
+  {
+   "field": "mint",
+   "description": "Multilingual Naming Test (MINT), total correct (0-32)."
+  },
+  {
+   "field": "craft_imm",
+   "description": "Craft Story 21 immediate recall (paraphrase story units recalled), raw score 0-25."
+  },
+  {
+   "field": "craft_del",
+   "description": "Craft Story 21 delayed recall (paraphrase story units recalled), raw score 0-25."
+  },
+  {
+   "field": "numberF",
+   "description": "Number Span Forward, number of trials correct (0-14)."
+  },
+  {
+   "field": "numberFL",
+   "description": "Number Span Forward, longest span length (0-9)."
+  },
+  {
+   "field": "numberB",
+   "description": "Number Span Backward, number of trials correct (0-14)."
+  },
+  {
+   "field": "numberBL",
+   "description": "Number Span Backward, longest span length (0-8)."
+  }
+ ],
+ "old": [
+  {
+   "field": "his_B12DEF",
+   "description": "Medical history (UDS health history form): vitamin B12 deficiency. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "gds",
+   "description": "Geriatric Depression Scale, 15-item short form, total score (0-15)."
+  },
+  {
+   "field": "his_SEIZURES",
+   "description": "Medical history (UDS health history form): seizures. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "his_CVHATT",
+   "description": "Medical history (UDS health history form): heart attack / cardiac arrest. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "npiq_APP",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: appetite / eating changes in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "npiq_AGIT",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: agitation / aggression in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "faq_TRAVEL",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: traveling out of the neighborhood, driving, or arranging public transportation. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "his_DIABETES",
+   "description": "Medical history (UDS health history form): diabetes. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "faq_EVENTS",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: keeping track of current events. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "faq_GAMES",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: playing a game of skill such as bridge or chess, working on a hobby. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "npiq_ANX",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: anxiety in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "npiq_NITE",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: nighttime behaviors / sleep disturbance in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "faq_STOVE",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: heating water, making a cup of coffee, turning off the stove. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "his_DEPOTHR",
+   "description": "Medical history: depression episodes more than 2 years ago. Coding: 0 = no, 1 = yes."
+  },
+  {
+   "field": "faq_PAYATTN",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: paying attention to and understanding a TV program, book or magazine. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "his_CBTIA",
+   "description": "Medical history (UDS health history form): transient ischemic attack. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "faq_BILLS",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: writing checks, paying bills, balancing a checkbook. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "npiq_DISN",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: disinhibition in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "boston",
+   "description": "Boston Naming Test, 30 odd-numbered items, total correct (0-30)."
+  },
+  {
+   "field": "his_CVAFIB",
+   "description": "Medical history (UDS health history form): atrial fibrillation. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "his_BIPOLAR",
+   "description": "Medical history (UDS health history form): bipolar disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "digitB",
+   "description": "WMS-R Digit Span Backward, number of trials correct (0-12)."
+  },
+  {
+   "field": "his_ALCOHOL",
+   "description": "Medical history (UDS health history form): alcohol abuse. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "his_CVCHF",
+   "description": "Medical history (UDS health history form): congestive heart failure. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "animal",
+   "description": "Category fluency: number of animals named in 60 seconds."
+  },
+  {
+   "field": "npiq_ELAT",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: elation / euphoria in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "faq_MEALPREP",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: preparing a balanced meal. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "trailA",
+   "description": "Trail Making Test Part A, completion time in seconds (max 150)."
+  },
+  {
+   "field": "his_OCD",
+   "description": "Medical history (UDS health history form): obsessive-compulsive disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "digitF",
+   "description": "WMS-R Digit Span Forward, number of trials correct (0-12)."
+  },
+  {
+   "field": "his_ANXIETY",
+   "description": "Medical history (UDS health history form): anxiety disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "npiq_IRR",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: irritability / lability in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "lm_del",
+   "description": "Logical Memory IIA delayed recall (Wechsler Memory Scale-Revised, story units recalled after ~20-30 min), raw score 0-25."
+  },
+  {
+   "field": "faq_REMDATES",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: remembering appointments, family occasions, holidays, medications. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "trailB",
+   "description": "Trail Making Test Part B, completion time in seconds (max 300)."
+  },
+  {
+   "field": "his_DEP2YRS",
+   "description": "Medical history: active depression in the last 2 years. Coding: 0 = no, 1 = yes."
+  },
+  {
+   "field": "his_THYROID",
+   "description": "Medical history (UDS health history form): thyroid disease. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "npiq_HALL",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: hallucinations in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "lm_imm",
+   "description": "Logical Memory IA immediate recall (Wechsler Memory Scale-Revised, story units recalled), raw score 0-25."
+  },
+  {
+   "field": "his_HYPERCHO",
+   "description": "Medical history (UDS health history form): hypercholesterolemia. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "faq_SHOPPING",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: shopping alone for clothes, household necessities or groceries. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "npiq_APA",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: apathy / indifference in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "faq_TAXES",
+   "description": "FAQ (Functional Activities Questionnaire, informant-rated) item: assembling tax records, business affairs or papers. Coding: 0 = normal, 1 = has difficulty but does by self, 2 = requires assistance, 3 = dependent."
+  },
+  {
+   "field": "his_CBSTROKE",
+   "description": "Medical history (UDS health history form): stroke. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "digitFL",
+   "description": "WMS-R Digit Span Forward, longest span length (0-8)."
+  },
+  {
+   "field": "digitBL",
+   "description": "WMS-R Digit Span Backward, longest span length (0-7)."
+  },
+  {
+   "field": "npiq_MOT",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: aberrant motor behavior in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "his_HYPERTEN",
+   "description": "Medical history (UDS health history form): hypertension. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "his_PTSD",
+   "description": "Medical history (UDS health history form): post-traumatic stress disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "npiq_DEPD",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: depression / dysphoria in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "npiq_DEL",
+   "description": "NPI-Q (Neuropsychiatric Inventory Questionnaire, informant-rated) item: delusions in the past month. Coding: 0 = absent, 1 = mild, 2 = moderate, 3 = severe."
+  },
+  {
+   "field": "his_SCHIZ",
+   "description": "Medical history (UDS health history form): schizophrenia. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  },
+  {
+   "field": "his_PSYCDIS",
+   "description": "Medical history (UDS health history form): other psychiatric disorder. Coding: 0 = absent, 1 = recent / active, 2 = remote / inactive."
+  }
+ ]
+}
