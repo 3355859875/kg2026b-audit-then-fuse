@@ -117,6 +117,10 @@ NACC, ADNI and AIBL require individual data-use applications, so **no patient-le
 
 PrimeKG is available from its authors.
 
+## Related work
+
+Neither LLM-based cross-cohort alignment nor alignment by cognitive domain is new. [SATRL](https://arxiv.org/abs/2604.11835) encodes field descriptions with an LLM and reports zero-shot transfer from NACC to ADNI. [Mukherjee et al. (2022)](https://doi.org/10.1037/neu0000835) co-calibrate expert-assigned cognitive domains across cohorts. This project adds controls that isolate the knowledge content, a measure of how many unlabelled patients a correspondence is worth, and a forecast of the gain before transfer. It does not compare with SATRL directly.
+
 ## Limitations
 
 The fusion was designed after the component models' NACC and ADNI test scores were known. ADNI and AIBL test sets are small (168 and 104 patients). ADNI and AIBL inputs include CDR, which overlaps with the diagnostic criteria. The NACC and ADNI test sets have been scored many times across stages. ADNI and AIBL labels were used in other experiments of this project, though not by the cross-battery method. MRI types were judged from the images, without provenance records. This is research code, not a medical device.
